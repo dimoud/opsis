@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ΟΨΙΣ, σχεδιαστήριο οχημάτων Α3</title>
+<meta name="claude:search" content="Σελίδα παρουσίασης του προγράμματος ΟΨΙΣ, που στήνει σχέδια οχημάτων σε φύλλα Α3 με διαστάσεις και PDF. Ο επισκέπτης επιλέγει, σβήνει και μετακινεί γραμμές ενός γερανοφόρου, βάζει διαστάσεις και βλέπει πώς ελέγχονται οι τιμές. Σκούρο μπλε σχέδιο μηχανικού, λευκά φύλλα, πορτοκαλί διαστάσεις.">
+<meta name="description" content="Τι κάνει το ΟΨΙΣ: εικόνες, DXF και DWG οχημάτων γίνονται φύλλα Α3 με κλίμακα, διαστάσεις που ελέγχονται και διανυσματικό PDF. Με δοκιμή μέσα στη σελίδα.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ΟΨΙΣ, σχεδιαστήριο οχημάτων Α3">
+<meta property="og:description" content="Από εικόνα, DXF ή DWG σε φύλλο Α3 με διαστάσεις που ελέγχονται.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/advent-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="opsis.css">
+</head>
+<body>
+<a class="skip" href="#dokimi">Στη δοκιμή</a>
+
+<header class="top">
+  <div class="w">
+    <a class="sima" href="#arxi">ΟΨΙΣ</a>
+    <nav aria-label="Ενότητες">
+      <a href="#dokimi">Δοκιμή</a><a href="#times">Έλεγχος τιμών</a><a href="#fyllo">Το φύλλο</a><a href="#dynatotites">Δυνατότητες</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="arxi" id="arxi">
+  <div class="w">
+    <h1>Σχέδια οχημάτων σε φύλλο Α3, με διαστάσεις που ελέγχονται</h1>
+    <p class="lead">Το ΟΨΙΣ παίρνει εικόνες, DXF ή DWG, τα βάζει στην ίδια κλίμακα, τα διαστασιολογεί και βγάζει PDF έτοιμο για τον φάκελο.</p>
+    <div class="koump"><a class="b" href="#dokimi">Δοκιμάστε το εδώ</a><a class="b" href="#dynatotites">Τι κάνει</a></div>
+  </div>
+  <figure class="exo" id="exo">
+    <img src="img/exofyllo.webp" srcset="img/exofyllo-800.webp 801w, img/exofyllo.webp 1602w" sizes="(max-width:1240px) 100vw, 1200px" width="1602" height="982" fetchpriority="high"
+      alt="Εξώφυλλο του ΟΨΙΣ: γερανοφόρο τριών αξόνων σε πλάγια και οπίσθια όψη, με διαστάσεις, τόξα φορτίου και λεπτομέρεια κοχλία">
+    <i aria-hidden="true"></i>
+  </figure>
+</section>
+
+<section class="dok" id="dokimi">
+  <div class="w">
+    <div class="kef">
+      <h2>Οι γραμμές του σχεδίου είναι δικές σας</h2>
+      <p>Ό,τι ανοίγει από AutoCAD μένει γραμμές. Εδώ είναι ένα γερανοφόρο με 616 από αυτές: διαλέξτε μία, σβήστε την, πάρτε την μπούμα στην άκρη, βάλτε διάσταση.</p>
+    </div>
+    <div class="trap" id="trap">
+      <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής">
+        <button id="t-epi" aria-pressed="true">Γραμμές</button>
+        <button id="t-dia" aria-pressed="false">Διάσταση</button>
+        <span></span>
+        <button id="t-del">Διαγραφή</button>
+        <button id="t-undo">Αναίρεση</button>
+        <button id="t-kan" aria-pressed="true">Κάναβος</button>
+        <button id="t-arxi">Από την αρχή</button>
+      </div>
+      <svg id="sx" viewBox="-500 -7900 10600 9700" tabindex="0" role="img" aria-label="Σχέδιο γερανοφόρου. Κλικ σε γραμμή για επιλογή, Delete για διαγραφή, σύρσιμο για μετακίνηση."></svg>
+      <p class="min" id="min" role="status">Κλικ σε γραμμή ή σύρσιμο σε κενό για πλαίσιο.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tim" id="times">
+  <div class="w dyo">
+    <div>
+      <h2>Η τιμή λέει από πού προήλθε</h2>
+      <p>Στην αυτοψία μετράτε τον άξονα. Το σχέδιο, με την κλίμακά του, δίνει 5130 mm. Αλλάξτε τη μέτρηση και δείτε πότε το πρόγραμμα σας σταματά.</p>
+      <label class="syr" for="met">Μέτρηση, 1ος έως 2ος άξονας <output id="met-o" for="met">5130 mm</output></label>
+      <input type="range" id="met" min="3600" max="6800" step="10" value="5130">
+      <label class="tick"><input type="checkbox" id="klim"> Δεν τη μέτρησα, ας μείνει όση βγάζει η κλίμακα</label>
+      <p class="kat" id="kat" role="status"></p>
+    </div>
+    <svg id="tx" viewBox="-200 -3700 9900 5400" role="img" aria-label="Πλάγια όψη με τη διάσταση 1ος έως 2ος άξονας"></svg>
+  </div>
+</section>
+
+<section class="fyl" id="fyllo">
+  <div class="w">
+    <div class="kef">
+      <h2>Πώς στήνεται ένα φύλλο</h2>
+      <p>Δίνετε μία γνωστή διάσταση. Από αυτήν βγαίνουν η κλίμακα, η θέση των όψεων και το πινακάκι.</p>
+    </div>
+    <svg id="fx" viewBox="0 0 420 297" role="img" aria-label="Φύλλο Α3 με πλάγια και οπίσθια όψη γερανοφόρου, διαστάσεις και πινακάκι"></svg>
+    <ol class="bim" id="bim">
+      <li><b>Όψεις</b> από εικόνα, DXF ή DWG, χωρίς περιθώρια</li>
+      <li><b>Κλίμακα</b> τυποποιημένη, ίδια σε όλα τα φύλλα</li>
+      <li><b>Διαστάσεις</b> από τη λίστα μετρήσεων</li>
+      <li><b>Πινακάκι</b> και PDF, διανυσματικό</li>
+    </ol>
+  </div>
+</section>
+
+<section class="real">
+  <div class="w">
+    <h2>Το πρόγραμμα, όπως είναι</h2>
+    <figure tabindex="0" aria-label="Στιγμιότυπο του προγράμματος, κύλιση δεξιά στο κινητό">
+      <img src="img/app2.webp" width="2250" height="1320" loading="lazy" alt="Το παράθυρο του ΟΨΙΣ με το γερανοφόρο σε φύλλο Α3. Η μπούμα είναι επιλεγμένη με πορτοκαλί, μία διάσταση σημειώνεται ότι διαφέρει από το σχέδιο και μία ότι δεν μετρήθηκε.">
+      <figcaption>Έκδοση 15. Επιλεγμένη η μπούμα, 408 γραμμές. Πάνω από το φύλλο, μία διάσταση που διαφέρει από το σχέδιο και μία που δεν μετρήθηκε. Το όχημα είναι δικό μας παράδειγμα.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="dyn" id="dynatotites">
+  <div class="w">
+    <h2>Τι κάνει</h2>
+    <dl>
+      <div><dt>Ανοίγει</dt><dd>PNG, JPG, DXF και DWG, χωρίς να χρειάζεται AutoCAD. Χωρίζει το αρχείο σε όψεις και παίρνει την κλίμακα από τις μονάδες του.</dd></div>
+      <div><dt>Επεξεργάζεται γραμμές</dt><dd>Επιλογή, διαγραφή, κόψιμο ως την τομή, επέκταση, απόσπαση τμήματος, κατοπτρισμός. Έλξη σε άκρα, τομές, κέντρα και μέσα.</dd></div>
+      <div><dt>Σχεδιάζει</dt><dd>Γραμμές, κύκλους, τόξα, πολύγωνα, καμπύλες, γεμίσματα υλικών, σημειώσεις με βέλος, πίνακες από το Excel. Κάναβος με έλξη.</dd></div>
+      <div><dt>Διαστασιολογεί</dt><dd>Βρίσκει μόνο του τους τροχούς και βάζει προβόλους, μεταξόνια, μήκος και ύψος. Δέχεται πράξεις στις τιμές.</dd></div>
+      <div><dt>Ελέγχει</dt><dd>Σειρές που δεν αθροίζουν, τιμές που δεν συμφωνούν με το σχέδιο, διαστάσεις που κανείς δεν μέτρησε.</dd></div>
+      <div><dt>Παραδίδει</dt><dd>PDF Α3 με πλαίσιο κατά ISO 5457, ένα φύλλο ή όλα μαζί, και αρχείο υπόθεσης που ξανανοίγει όπως το αφήσατε.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <p><b>ΟΨΙΣ</b> · Τεχνικό Γραφείο Μουδιώτης · <a href="https://moudiotis.gr">moudiotis.gr</a></p>
+    <p>Εργαλείο του γραφείου. Η σελίδα είναι επίδειξη και δεν αποτελεί προσφορά πώλησης.</p>
+  </div>
+</footer>
+<script src="geo.js"></script>
+<script src="opsis.js"></script>
+</body>
+</html>
