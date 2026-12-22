@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/advent-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="opsis.css?v=1a04edc4">
+<link rel="stylesheet" href="opsis.css?v=4c46566c">
 </head>
 <body>
 <a class="skip" id="t-skip" href="#dokimi">Στη δοκιμή</a>
@@ -27,20 +27,26 @@
     <canvas id="cv" role="img" aria-label="Ένα γερανοφόρο που αλλάζει με την κύλιση: από εικόνα γίνεται γραμμές, παίρνει μέτρα, μεγεθύνεται, καθρεφτίζεται και μπαίνει σε φύλλο"></canvas>
     <svg id="sx" viewBox="-500 -7500 10600 8900" tabindex="0" role="img" aria-label="Σχέδιο γερανοφόρου. Κλικ σε γραμμή για επιλογή, Delete για διαγραφή, σύρσιμο για μετακίνηση."></svg>
     <article class="proto"><h1>ΟΨΙΣ</h1><p>Σαν το AutoCAD, φτιαγμένο για σχέδια οχημάτων.</p><span class="kyl" aria-hidden="true">Κυλήστε</span></article>
-    <article><h2>Ξεκινά από ό,τι έχετε</h2><p>Μια εικόνα του σχεδίου ή ένα αρχείο DWG ή DXF. Το AutoCAD δεν χρειάζεται να υπάρχει στον υπολογιστή σας.</p></article>
+    <article><h2>Από μια εικόνα<kbd>E</kbd></h2><p>Φορτώνετε το σχέδιο όπως το έχετε και σβήνετε με το πινέλο ό,τι δεν χρειάζεται.</p></article>
+    <article><h2>Ή από το AutoCAD</h2><p>Τα αρχεία DWG και DXF ανοίγουν με τις γραμμές τους, ακόμη κι αν δεν έχετε το AutoCAD στον υπολογιστή σας.</p></article>
     <article><h2>Πιάνει το σωστό σημείο</h2><p>Άκρο, μέσο, τομή, κέντρο: ο δείκτης κουμπώνει επάνω τους, όπως έχετε συνηθίσει στο AutoCAD.</p></article>
+    <article><h2>Τρία σημεία δίνουν το κέντρο<kbd>C</kbd></h2><p>Πατάτε τρεις φορές στην περιφέρεια του τροχού και το κέντρο του υπολογίζεται.</p></article>
+    <article><h2>Μέτρηση χωρίς ίχνη<kbd>I</kbd></h2><p>Απόσταση, γωνία ή εμβαδόν. Το βλέπετε στην οθόνη και στο φύλλο δεν τυπώνεται τίποτα.</p></article>
     <article><h2>Η μπούμα χωριστά<kbd>G</kbd></h2><p>Διαλέγετε ένα κομμάτι και το πηγαίνετε αλλού. Το υπόλοιπο όχημα μένει στη θέση του.</p></article>
     <article><h2>Κόψιμο και επέκταση<kbd>X</kbd></h2><p>Περνάτε πάνω από ό,τι περισσεύει και φεύγει ως την τομή. Με το Shift, η γραμμή φτάνει ως την επόμενη.</p></article>
     <article><h2>Σχεδιάζετε πάνω στο όχημα<kbd>L</kbd></h2><p>Γραμμές, κύκλους, πολύγωνα και καμπύλες, με γραμμοσκίαση και σημειώσεις.</p></article>
+    <article><h2>Μέταλλο, σκυρόδεμα, χώμα, άμμος</h2><p>Διαλέγετε γέμισμα από τη λίστα. Βήμα, γωνία και πάχος τα ρυθμίζετε εσείς.</p></article>
     <article><h2>Το μέτρο ορίζει το σχήμα<kbd>D</kbd></h2><p>Γράφετε 3,90 στη θέση του 3,20 και το κιβώτιο μακραίνει.</p></article>
     <article><h2>Αυτόματα μέτρα</h2><p>Εντοπίζει τροχούς και άκρα, και γράφει το μήκος και τις αποστάσεις των αξόνων.</p></article>
+    <article><h2>Σε mm, cm ή m</h2><p>Αλλάζει μόνο ο τρόπος που γράφονται τα μέτρα. Το σχέδιο δεν πειράζεται.</p></article>
     <article><h2>Αν γράψετε λάθος μέτρο</h2><p>Εδώ γράφτηκε 5540, ενώ το σχέδιο δείχνει 5130. Το πρόγραμμα το σημειώνει και ρωτά ποιο ισχύει.</p></article>
     <article><h2>Ο τροχός από κοντά<kbd>M</kbd></h2><p>Ένας κύκλος στο σημείο που σας ενδιαφέρει και η μεγέθυνσή του δίπλα, με δική της κλίμακα.</p></article>
     <article><h2>Αρκεί η μισή όψη</h2><p>Την άλλη μισή τη δίνει ο κατοπτρισμός.</p></article>
     <article class="xartia"><h2><span id="x-m">Α4</span> <span id="x-k">1:60</span></h2><p>Σε μεγαλύτερο χαρτί το όχημα βγαίνει μεγαλύτερο. Την κλίμακα τη βρίσκει το πρόγραμμα.</p>
       <div class="xb"><div id="x-b" role="group" aria-label="Μέγεθος χαρτιού"></div><button id="x-o" aria-pressed="false">Όρθιο</button></div></article>
+    <article><h2>Ο πίνακας έρχεται από το Excel</h2><p>Αντιγραφή εκεί, επικόλληση εδώ. Μετά τον διορθώνετε πάνω στο φύλλο.</p></article>
     <article><h2>Έτοιμο για τον φάκελο</h2><p>Τυπώνετε ένα φύλλο ή βγάζετε όλη την υπόθεση σε PDF.</p></article>
-    <article><h2>Έτσι είναι στην οθόνη</h2><p>Αριστερά τα μέτρα, στη μέση το φύλλο. Δέχεται και πίνακες από το Excel, δουλεύει σε mm, cm ή m και κάθε λεπτό κρατά αντίγραφο.</p></article>
+    <article><h2>Έτσι είναι στην οθόνη</h2><p>Αριστερά τα μέτρα, στη μέση το φύλλο. Κάθε λεπτό κρατιέται αντίγραφο, για την περίπτωση που κλείσει απότομα.</p></article>
     <article class="dokimi" id="dokimi"><h2>Η σειρά σας</h2><p class="min" id="min" role="status">Πατήστε μια γραμμή ή σύρετε για να πιάσετε πολλές.</p>
       <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής"><button id="t-epi" aria-pressed="true">Γραμμές</button><button id="t-dia" aria-pressed="false">Διάσταση</button><button id="t-met" aria-pressed="false">Μέτρηση</button><button id="t-del">Διαγραφή</button><button id="t-undo">Αναίρεση</button><button id="t-kan" aria-pressed="false">Πλέγμα</button><button id="t-arxi">Από την αρχή</button></div></article>
     <i class="pro" id="pro" aria-hidden="true"></i>
@@ -55,7 +61,7 @@
   </div>
 </footer>
 <script src="geo.js?v=d9eff2e6"></script>
-<script src="film.js?v=c8d4218f"></script>
+<script src="film.js?v=283b123e"></script>
 <script src="opsis.js?v=ab8d3048"></script>
 </body>
 </html>

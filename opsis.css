@@ -15,7 +15,7 @@ p{margin:0}a{color:inherit}
 .top a{text-decoration:none;font-size:14px;padding:12px 0;pointer-events:auto;transition:opacity .4s}.top .sima{font:500 20px/1 Advent,sans-serif;letter-spacing:.08em}
 .fos .top{color:var(--ink)}.kato .top a,.proti .top .sima{opacity:0;pointer-events:none}
 
-.film{height:2050svh;color:#fff}
+.film{height:2750svh;color:#fff}
 .stage{position:sticky;top:0;height:100svh;overflow:clip;background:#001932}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage article{position:absolute;left:max(20px,(100vw - 1040px)/2);bottom:9svh;width:min(440px,100% - 40px);opacity:0;visibility:hidden;will-change:transform,opacity}
@@ -48,7 +48,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between
   h2{font-size:27px}
   .stage article{left:20px;width:calc(100% - 40px);text-align:center;bottom:8svh}
   .proto h1{font-size:32px;margin-right:-.42em}.xb{justify-content:center;gap:4px}.xb button{padding:0 11px;height:44px}#x-b button:first-child{margin-left:0}
-  .film{height:1850svh}
+  .film{height:2450svh}
   .erg{justify-content:center;margin-left:0}.erg button{padding:0 9px;height:40px;font-size:14px}.stage .dokimi{bottom:3svh}
   footer .w{justify-content:center;text-align:center}
 }
