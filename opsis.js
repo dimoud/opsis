@@ -42,11 +42,11 @@ function plagia(g, p, bouma = true) {
 
 /* ======================================================= δοκιμή γραμμών */
 {
-  const sv = $('sx'), kan = el('g', {}, sv), gg = el('g', { class: 'gr' }, sv), gd = el('g', {}, sv), pl = el('g', {}, sv), min = $('min');
-  const VB = [-500, -7900, 10600, 9700];
+  const sv = $('sx'), kan = el('g', { style: 'display:none' }, sv), gg = el('g', { class: 'gr' }, sv), gd = el('g', {}, sv), pl = el('g', {}, sv), min = $('min');
+  const VB = [-500, -7500, 10600, 8900];
   // το πλέγμα ξεπερνά το σχέδιο, ώστε να γεμίζει και σε φαρδιά οθόνη
   for (const [H, a, z] of [[0, -14250, 23750], [1, -7900, 1850]]) for (let q = a, i = 0; q <= z; q += 250, i++)
-    el('path', { d: H ? `M-14250 ${q}H23750` : `M${q} -7900V1800`, stroke: i % 5 ? '#DCE7F3' : '#B4CBE4', 'stroke-width': 8 }, kan);
+    el('path', { d: H ? `M-14250 ${q}H23750` : `M${q} -7900V1800`, stroke: i % 5 ? '#D3DFEB' : '#B4CBE4', 'stroke-width': 8 }, kan);
 
   /** Διαδρομή → σημεία (καμπύλες με 6 τμήματα), άκρα και, αν είναι κύκλος, κέντρο. */
   const c0 = Math.cos(GON * Math.PI / 180), s0 = Math.sin(GON * Math.PI / 180);
@@ -192,30 +192,6 @@ function plagia(g, p, bouma = true) {
     await kin(A, [AX[0], -505], 900); if (s.stop) return; await kin([AX[0], -505], [AX[1], -505], 900); if (s.stop) return;
     dia = [{ a: [AX[0], -505], b: [AX[1], -505] }]; zogD(); sen = null; pl.textContent = ''; pes('5130 mm, από κέντρο σε κέντρο τροχού.');
   });
-}
-
-/* ======================================================= έλεγχος τιμών */
-{
-  const sv = $('tx'), g = el('g', { class: 'gr', style: 'stroke:#CFE2F5' }, sv), d = el('g', {}, sv), e = el('g', {}, sv), met = $('met'), klim = $('klim'), kat = $('kat'), SX = AX[1] - AX[0];
-  plagia(g, 15, false); el('path', { d: 'M-200 0H9700', stroke: '#CFE2F5', 'stroke-width': 12 }, sv);
-  const XR = { ok: ['#fff', '#2E7D32'], dif: ['#FFA45C', '#B24C0A'], kl: ['#7FC0FF', '#1565C0'], la: ['#FF8A80', '#C62828'] };
-  const f = n => String(n);
-  function ananeosi() {
-    const kl = klim.checked, v = kl ? SX : +met.value, a = v / SX - 1;
-    met.disabled = kl; if (kl) met.value = SX;
-    const k = kl ? 'kl' : Math.abs(a) > .25 ? 'la' : Math.abs(a) > .02 ? 'dif' : 'ok';
-    $('met-o').textContent = f(v) + ' mm';
-    diastasi(d, [AX[0], -505], [AX[1], -505], 620, true, f(v), XR[k][0], 1, 13);
-    e.textContent = '';
-    if (k === 'dif' || k === 'la') { const x = (AX[0] + AX[1]) / 2; el('rect', { x: x - 850, y: 730, width: 1700, height: 330, rx: 50, fill: XR[k][0] }, e); el('text', { x, y: 965, 'text-anchor': 'middle', 'font-size': 200, 'font-weight': 600, fill: '#021B3A' }, e).textContent = `≠ σχέδιο ${SX}`; }
-    kat.style.setProperty('--x', XR[k][1]);
-    const T = { ok: ['Συμφωνεί με το σχέδιο', 'Όλα καλά, δεν χρειάζεται κάτι.'], dif: ['Δεν ταιριάζει με το σχέδιο', `Γράψατε ${f(v)}, το σχέδιο δείχνει ${SX}. Σας ρωτά ποιο από τα δύο ισχύει.`],
-      kl: ['Δεν έχει μετρηθεί', 'Παίρνει την τιμή από το σχέδιο και τη σημειώνει, για να θυμάστε να τη μετρήσετε.'], la: ['Μάλλον είναι λάθος', 'Η διαφορά είναι πολύ μεγάλη. Κοκκινίζει ώσπου να το διορθώσετε ή να πείτε ότι ισχύει.'] }[k];
-    kat.textContent = ''; const b = document.createElement('b'); b.textContent = T[0]; kat.append(b, T[1]);
-  }
-  met.oninput = klim.onchange = ananeosi; ananeosi();
-  let agg = false; for (const x of [met, klim]) x.addEventListener('pointerdown', () => { agg = true; });
-  otan(sv, .5, async () => { if (hrema) return; const s = { get stop() { return agg; } }; await kinisi(1500, t => { met.value = SX + 420 * t; ananeosi(); }, s); });
 }
 
 }

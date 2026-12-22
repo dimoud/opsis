@@ -14,120 +14,57 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/advent-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="skini-kylisis.css?v=ac6bd52d">
-<link rel="stylesheet" href="opsis.css?v=77ba4d2b">
+<link rel="stylesheet" href="opsis.css?v=9ce56127">
 </head>
 <body>
-<a class="skip" href="#dynatotites">Στις δυνατότητες</a>
+<a class="skip" href="#dokimi">Στη δοκιμή</a>
 
-<header class="top">
-  <div class="w">
-    <a class="sima" href="#arxi">ΟΨΙΣ</a>
-    <nav aria-label="Ενότητες"><a href="#dynatotites">Δυνατότητες</a><a href="#dokimes">Δοκιμή</a><a href="#programma">Το πρόγραμμα</a></nav>
-  </div>
-</header>
+<header class="top"><a class="sima" href="#arxi">ΟΨΙΣ</a><a href="#dokimi">Δοκιμή</a></header>
 
 <main>
-<section class="sk arxi" id="arxi">
-  <div class="sk-pin">
-    <canvas id="sk-c" role="img" aria-label="Ένα γερανοφόρο μικραίνει ώσπου να χωρέσει στο χαρτί, παίρνει τα μέτρα του και γίνεται έτοιμο φύλλο"></canvas>
-    <div class="sk-k">
-      <div class="sk-t on" id="sk-0">
-        <p class="fard" aria-hidden="true">ΟΨΙΣ</p>
-        <h1>Από το σχέδιο του οχήματος στο έτοιμο φύλλο</h1>
-        <p>Ανοίγει σχέδια από το AutoCAD ή εικόνες, βάζει τα μέτρα και τα τυπώνει στο χαρτί που θέλετε, από Α4 έως Α0.</p>
-        <div class="koump"><a class="b" href="#dynatotites">Τι κάνει</a><a class="b" href="#dokimes">Δοκιμή</a></div>
-      </div>
-      <div class="seg s4 sk-n" role="group" aria-label="Βήματα της επίδειξης" id="sk-n"><button data-v="1">Σχέδιο</button><button data-v="2">Χαρτί</button><button data-v="3">Μέτρα</button><button data-v="4">Φύλλο</button></div>
-      <div class="sk-s">
-      <div class="sk-t nun"><h2>Ανοίγει το σχέδιο</h2><p>Στα σχέδια από το AutoCAD κάθε γραμμή μένει γραμμή: τη σβήνετε, την κόβετε, τη μετακινείτε.</p></div>
-      <div class="sk-t"><h2>Το χωρά στο χαρτί</h2><p>Μικραίνει το όχημα όσο χρειάζεται, χωρίς να χαλούν οι αναλογίες του.</p></div>
-      <div class="sk-t"><h2>Βάζει τα μέτρα</h2><p>Βρίσκει μόνο του τους τροχούς και τα άκρα και γράφει τις αποστάσεις.</p></div>
-      <div class="sk-t"><h2>Βγάζει το φύλλο</h2><p>Πλαίσιο, στοιχεία του σχεδίου και PDF, έτοιμο για εκτύπωση.</p></div>
-      </div>
-    </div>
-    <div class="sk-l" id="sk-l" aria-hidden="true">
-      <div class="sk-ax"><i id="sk-d"></i></div>
-      <p><span id="sk-a"></span><b id="sk-v"></b></p>
-    </div>
+<section class="film" id="arxi">
+  <div class="stage">
+    <canvas id="cv" role="img" aria-label="Ένα γερανοφόρο που αλλάζει με την κύλιση: από εικόνα γίνεται γραμμές, παίρνει μέτρα, μεγεθύνεται, καθρεφτίζεται και μπαίνει σε φύλλο"></canvas>
+    <article class="proto"><h1>ΟΨΙΣ</h1><p>Σχέδια οχημάτων, από την εικόνα ως το έτοιμο φύλλο.</p><span class="kyl" aria-hidden="true">Κυλήστε</span></article>
+    <article><h2>Ανοίγει ό,τι έχετε</h2><p>Εικόνα ή σχέδιο από το AutoCAD. Δεν χρειάζεται να έχετε το AutoCAD.</p></article>
+    <article><h2>Κάθε γραμμή αλλάζει</h2><p>Πιάνετε ένα κομμάτι και το μετακινείτε, το κόβετε ή το σβήνετε.</p></article>
+    <article><h2>Βάζει τα μέτρα</h2><p>Βρίσκει μόνο του τους τροχούς και τα άκρα του οχήματος.</p></article>
+    <article><h2>Πιάνει τα λάθη</h2><p>Αν ένα μέτρο δεν ταιριάζει με το σχέδιο, σας το λέει πριν τυπώσετε.</p></article>
+    <article><h2>Μεγεθύνει τη λεπτομέρεια</h2><p>Κυκλώνετε ένα σημείο και το δείχνει δίπλα, μεγάλο.</p></article>
+    <article><h2>Από τη μισή, ολόκληρη</h2><p>Σχεδιάζετε τη μία πλευρά και καθρεφτίζει την άλλη.</p></article>
+    <article class="xartia"><h2><span id="x-m">Α4</span> <span id="x-k">1:60</span></h2><p>Όσο μεγαλώνει το χαρτί, μεγαλώνει και το όχημα.</p>
+      <div class="xb"><div id="x-b" role="group" aria-label="Μέγεθος χαρτιού"></div><button id="x-o" aria-pressed="false">Όρθιο</button></div></article>
+    <article class="fin"><h2>Έτοιμο για εκτύπωση</h2><p>Ένα φύλλο ή όλα μαζί, σε PDF ή κατευθείαν στον εκτυπωτή.</p></article>
+    <i class="pro" id="pro" aria-hidden="true"></i>
   </div>
 </section>
 
-<section class="dyn" id="dynatotites">
+<section class="dok" id="dokimi">
   <div class="w">
-    <h2>Τι μπορεί να κάνει</h2>
-    <ul id="dy">
-      <li data-e="cad"><b>Ανοίγει σχέδια AutoCAD</b>Αρχεία DWG και DXF, χωρίς να έχετε το AutoCAD.</li>
-      <li data-e="eik"><b>Ανοίγει εικόνες</b>PNG και JPG. Κόβει μόνο του τα λευκά περιθώρια.</li>
-      <li data-e="kli"><b>Βρίσκει την κλίμακα</b>Δίνετε ένα μέτρο που ξέρετε και υπολογίζει τα υπόλοιπα.</li>
-      <li data-e="xar"><b>Αλλάζει χαρτί</b>Από Α4 έως Α0, όρθιο ή πλαγιαστό. <a href="#p-xarti">Δοκιμή</a></li>
-      <li data-e="dia"><b>Βάζει μέτρα μόνο του</b>Μήκος, ύψος και αποστάσεις των τροχών.</li>
-      <li data-e="ela"><b>Προειδοποιεί για λάθη</b>Σημειώνει το μέτρο που δεν ταιριάζει με το σχέδιο. <a href="#p-metra">Δοκιμή</a></li>
-      <li data-e="gra"><b>Διορθώνει γραμμές</b>Σβήσιμο, κόψιμο, μετακίνηση, επέκταση. <a href="#p-grammes">Δοκιμή</a></li>
-      <li data-e="sxe"><b>Σχεδιάζει</b>Σχήματα, γεμίσματα, βέλη και σημειώσεις.</li>
-      <li data-e="lep"><b>Μεγεθύνει λεπτομέρειες</b>Κύκλος πάνω στο όχημα και δίπλα το σημείο σε μεγέθυνση. <a href="#p-lept">Δοκιμή</a></li>
-      <li data-e="kat"><b>Καθρεφτίζει</b>Από μισή όψη φτιάχνει ολόκληρη.</li>
-      <li data-e="pin"><b>Φέρνει πίνακες</b>Αντιγραφή από Excel ή Word, επικόλληση στο φύλλο.</li>
-      <li data-e="pdf"><b>Βγάζει PDF και τυπώνει</b>Ένα φύλλο ή όλα μαζί, καθαρά σε κάθε μεγέθυνση.</li>
-    </ul>
-    <p class="ako">Ακόμη: μοιράζει τις όψεις σε φύλλα, μετρά αποστάσεις, δουλεύει σε mm, cm ή m και κρατά αντίγραφο κάθε λεπτό.</p>
+    <h2>Δοκιμάστε το</h2>
+    <p>Πιάστε την μπούμα, σβήστε γραμμές, βάλτε ένα μέτρο.</p>
+    <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής">
+      <button id="t-epi" aria-pressed="true">Γραμμές</button><button id="t-dia" aria-pressed="false">Διάσταση</button><button id="t-met" aria-pressed="false">Μέτρηση</button>
+      <button id="t-del">Διαγραφή</button><button id="t-undo">Αναίρεση</button><button id="t-kan" aria-pressed="false">Πλέγμα</button><button id="t-arxi">Από την αρχή</button>
+    </div>
+    <svg id="sx" viewBox="-500 -7500 10600 8900" tabindex="0" role="img" aria-label="Σχέδιο γερανοφόρου. Κλικ σε γραμμή για επιλογή, Delete για διαγραφή, σύρσιμο για μετακίνηση."></svg>
+    <p class="min" id="min" role="status">Πατήστε μια γραμμή ή σύρετε για να πιάσετε πολλές.</p>
   </div>
 </section>
 
-<section class="dok" id="dokimes">
+<section class="ako">
   <div class="w">
-    <h2>Δοκιμάστε το εδώ</h2>
-    <div class="tabs" role="tablist" aria-label="Δοκιμές">
-      <button role="tab" id="tb-xarti" aria-controls="p-xarti" aria-selected="true">Χαρτί</button><button role="tab" id="tb-grammes" aria-controls="p-grammes" aria-selected="false" tabindex="-1">Γραμμές</button><button role="tab" id="tb-metra" aria-controls="p-metra" aria-selected="false" tabindex="-1">Μέτρα</button><button role="tab" id="tb-lept" aria-controls="p-lept" aria-selected="false" tabindex="-1">Μεγέθυνση</button>
-    </div>
-
-    <div class="pan dyo" role="tabpanel" id="p-xarti" aria-labelledby="tb-xarti">
-      <canvas id="xc" role="img" aria-label="Φύλλο με το γερανοφόρο"></canvas>
-      <div class="xp">
-        <p>Αλλάξτε χαρτί. Το όχημα μεγαλώνει ή μικραίνει, ώστε να χωρά όσο πιο μεγάλο γίνεται.</p>
-        <div class="seg s5" role="group" aria-label="Μέγεθος χαρτιού" id="x-m"></div>
-        <div class="seg" role="group" aria-label="Διάταξη" id="x-d"><button data-v="1">Πλαγιαστό</button><button data-v="0">Όρθιο</button></div>
-        <div class="seg" role="group" aria-label="Όψη" id="x-f"><button data-v="P">Από το πλάι</button><button data-v="O">Από πίσω</button></div>
-        <div class="xk"><div><output id="x-k">1:40</output><p id="x-s" role="status"></p></div><svg id="x-n" viewBox="0 0 1189 1189" aria-hidden="true"></svg></div>
-      </div>
-    </div>
-
-    <div class="pan" role="tabpanel" id="p-grammes" aria-labelledby="tb-grammes">
-      <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής">
-        <button id="t-epi" aria-pressed="true">Γραμμές</button><button id="t-dia" aria-pressed="false">Διάσταση</button><button id="t-met" aria-pressed="false">Μέτρηση</button>
-        <span></span>
-        <button id="t-del">Διαγραφή</button><button id="t-undo">Αναίρεση</button><button id="t-kan" aria-pressed="true" title="Τετραγωνάκια στο φόντο, δεν τυπώνονται">Πλέγμα</button><button id="t-arxi">Από την αρχή</button>
-      </div>
-      <svg id="sx" viewBox="-500 -7900 10600 9700" tabindex="0" role="img" aria-label="Σχέδιο γερανοφόρου. Κλικ σε γραμμή για επιλογή, Delete για διαγραφή, σύρσιμο για μετακίνηση."></svg>
-      <p class="min" id="min" role="status">Πατήστε μια γραμμή ή σύρετε για να πιάσετε πολλές.</p>
-    </div>
-
-    <div class="pan dyo" role="tabpanel" id="p-metra" aria-labelledby="tb-metra">
-      <svg id="tx" viewBox="-200 -3700 9900 5400" role="img" aria-label="Το γερανοφόρο με την απόσταση ανάμεσα στους δύο πρώτους άξονες"></svg>
-      <div class="xp">
-        <p>Αλλάξτε το μέτρο και δείτε πότε το πρόγραμμα αντιδρά.</p>
-        <label class="syr" for="met">Απόσταση τροχών <output id="met-o" for="met">5130 mm</output></label>
-        <input type="range" id="met" min="3600" max="6800" step="10" value="5130">
-        <label class="tick"><input type="checkbox" id="klim"> Δεν το έχω μετρήσει</label>
-        <p class="kat" id="kat" role="status"></p>
-      </div>
-    </div>
-
-    <div class="pan" role="tabpanel" id="p-lept" aria-labelledby="tb-lept">
-      <div class="lk"><p>Σύρετε τον κύκλο πάνω στο όχημα.</p><div class="seg s3" role="group" aria-label="Μεγέθυνση" id="l-k"><button data-v="20">×2</button><button data-v="10">×4</button><button data-v="5">×8</button></div></div>
-      <svg id="lx" tabindex="0" role="img" aria-label="Το γερανοφόρο με κύκλο και το ίδιο σημείο σε μεγέθυνση. Ο κύκλος μετακινείται και με τα βέλη."></svg>
-    </div>
-  </div>
-</section>
-
-<section class="real" id="programma">
-  <div class="w">
-    <h2>Το πρόγραμμα</h2>
-    <div class="rg">
-      <figure><a href="img/app3.webp" aria-label="Άνοιγμα του στιγμιότυπου σε πλήρες μέγεθος"><img src="img/app3-1100.webp" srcset="img/app3-1100.webp 1100w, img/app3.webp 2250w" sizes="(max-width:860px) 100vw, 550px" width="2250" height="1320" loading="lazy" alt="Το παράθυρο του ΟΨΙΣ: αριστερά η λίστα με τα μέτρα, στη μέση το φύλλο με το γερανοφόρο, δεξιά οι ρυθμίσεις"></a>
-        <figcaption>Έκδοση 18. Αριστερά τα μέτρα, στη μέση το φύλλο. Πατήστε την εικόνα για μεγέθυνση.</figcaption></figure>
-      <figure><img src="img/exofyllo-800.webp" width="801" height="491" loading="lazy" alt="Οθόνη έναρξης του ΟΨΙΣ με γερανοφόρο σε λευκές γραμμές πάνω σε σκούρο μπλε">
-        <figcaption><span lang="grc">«ὄψις τῶν ἀδήλων τὰ φαινόμενα»</span>, Αναξαγόρας. Όσα φαίνονται μας δείχνουν όσα δεν φαίνονται. <b>Κάθε όψη στα μέτρα της.</b></figcaption></figure>
+    <figure><a href="img/app3.webp" aria-label="Το στιγμιότυπο σε πλήρες μέγεθος"><img src="img/app3-1100.webp" srcset="img/app3-1100.webp 1100w, img/app3.webp 2250w" sizes="(max-width:800px) 100vw, 600px" width="2250" height="1320" loading="lazy" alt="Το παράθυρο του ΟΨΙΣ: αριστερά η λίστα με τα μέτρα, στη μέση το φύλλο, δεξιά οι ρυθμίσεις"></a></figure>
+    <div>
+      <h2>Και ακόμη</h2>
+      <ul>
+        <li>Σχήματα, γεμίσματα, βέλη και σημειώσεις</li>
+        <li>Πίνακες με αντιγραφή από Excel ή Word</li>
+        <li>Μοιράζει τις όψεις σε φύλλα</li>
+        <li>Σβήνει με πινέλο πάνω σε εικόνα</li>
+        <li>Μέτρα σε mm, cm ή m</li>
+        <li>Αντίγραφο ασφαλείας κάθε λεπτό</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -135,13 +72,12 @@
 
 <footer>
   <div class="w">
-    <p><b>ΟΨΙΣ</b> · Τεχνικό Γραφείο Μουδιώτης · <a href="https://moudiotis.gr">moudiotis.gr</a></p>
-    <p>Εργαλείο του γραφείου. Η σελίδα είναι επίδειξη και δεν αποτελεί προσφορά πώλησης.</p>
+    <p class="moto"><span lang="grc">ὄψις τῶν ἀδήλων τὰ φαινόμενα</span>, Αναξαγόρας</p>
+    <p>ΟΨΙΣ, έκδοση 18 · Τεχνικό Γραφείο Μουδιώτης · <a href="https://moudiotis.gr">moudiotis.gr</a><br>Επίδειξη, όχι προσφορά πώλησης.</p>
   </div>
 </footer>
 <script src="geo.js?v=d9eff2e6"></script>
-<script src="skini-kylisis.js?v=0dd55c4f"></script>
-<script src="fyllo.js?v=03adb9ff"></script>
-<script src="opsis.js?v=a1862b8b"></script>
+<script src="film.js?v=ed8ebe4c"></script>
+<script src="opsis.js?v=87256de2"></script>
 </body>
 </html>
