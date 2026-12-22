@@ -70,7 +70,7 @@ function plagia(g, p, bouma = true) {
   };
   PLAGIA.forEach(q => nea(q, false)); BOUMA.forEach(q => nea(q, true));
   const N = G.length;
-  let ep = new Set(), ist = [], dia = [], erg = 'epi', syr = null, proto = null, sen = null;
+  let ep = new Set(), ist = [], dia = [], erg = 'epi', syr = null, proto = null, sen = null, metr = false;
 
   const zog = () => G.forEach((g, i) => {
     g.e.style.display = g.on ? '' : 'none';
@@ -116,12 +116,19 @@ function plagia(g, p, bouma = true) {
 
   sv.addEventListener('pointerdown', ev => {
     if (ev.button) return; diakopi(); const p = mm(ev), r = (ev.pointerType === 'touch' ? 16 : 9) * px();
-    if (erg === 'dia') {
+    if (erg !== 'epi') {
       const q = elxi(p, 2 * r);
-      if (!q) return pes('Δεν υπάρχει άκρο ή κέντρο εδώ. Η διάσταση πατά πάντα στο σχέδιο.');
-      if (!proto) { proto = q; simadi(q); return pes('Δεύτερο σημείο.'); }
+      if (!q) return pes('Δεν υπάρχει άκρο ή κέντρο εδώ. Τα σημεία λαμβάνονται πάντα από το σχέδιο.');
+      if (!proto) { metr = false; proto = q; simadi(q); return pes('Δεύτερο σημείο.'); }
       const a = proto; proto = null; pl.textContent = '';
       if (Math.hypot(a[0] - q[0], a[1] - q[1]) < 5) return pes('Ίδιο σημείο. Ξεκινήστε πάλι.');
+      if (erg === 'met') {
+        const dx = q[0] - a[0], dy = a[1] - q[1];
+        el('path', { d: `M${a}L${q}`, stroke: '#1565C0', 'stroke-width': 2.5 * px(), 'stroke-dasharray': `${9 * px()} ${6 * px()}`, fill: 'none' }, pl);
+        for (const c of [a, q]) el('circle', { cx: c[0], cy: c[1], r: 5 * px(), fill: '#1565C0' }, pl);
+        metr = true;
+        return pes(`Απόσταση ${Math.round(Math.hypot(dx, dy))} mm · ΔΧ ${Math.round(dx)} · ΔΥ ${Math.round(dy)} · γωνία ${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1).replace('.', ',')}°. Δεν τυπώνεται.`);
+      }
       kratise(); dia.push({ a, b: q }); if (dia.length > 3) dia.shift(); zogD();
       const H = Math.abs(q[0] - a[0]) >= Math.abs(q[1] - a[1]);
       return pes(`${Math.round(Math.abs(H ? q[0] - a[0] : q[1] - a[1]))} mm, ακριβώς από τις συντεταγμένες του σχεδίου.`);
@@ -135,7 +142,7 @@ function plagia(g, p, bouma = true) {
   });
   sv.addEventListener('pointermove', ev => {
     const p = mm(ev);
-    if (erg === 'dia') return simadi(elxi(p, 18 * px()));
+    if (erg !== 'epi') return metr ? undefined : simadi(elxi(p, 18 * px()));
     if (!syr) { sv.style.cursor = konta(p, 9 * px()) >= 0 ? 'move' : 'crosshair'; return; }
     const dx = p[0] - syr.p[0], dy = p[1] - syr.p[1];
     if (syr.ti === 'kin') {
@@ -158,8 +165,8 @@ function plagia(g, p, bouma = true) {
 
   const sbise = () => { diakopi(); if (!ep.size) return pes('Επιλέξτε πρώτα μια γραμμή.'); kratise(); const n = ep.size; for (const i of ep) G[i].on = false; ep.clear(); zog(); pes(`${n === 1 ? 'Σβήστηκε 1 γραμμή' : `Σβήστηκαν ${n} γραμμές`}. Η «Αναίρεση» τις φέρνει πίσω.`); };
   const anairesi = () => { diakopi(); if (!ist.length) return pes('Δεν υπάρχει κάτι να αναιρεθεί.'); vale(ist.pop()); pes('Αναίρεση.'); };
-  const orise = n => { diakopi(); erg = n; proto = null; ep.clear(); pl.textContent = ''; zog(); $('t-epi').setAttribute('aria-pressed', n === 'epi'); $('t-dia').setAttribute('aria-pressed', n === 'dia'); sv.style.cursor = 'crosshair'; pes(n === 'dia' ? 'Πρώτο σημείο: άκρο γραμμής ή κέντρο τροχού.' : leei()); };
-  $('t-epi').onclick = () => orise('epi'); $('t-dia').onclick = () => orise('dia'); $('t-del').onclick = sbise; $('t-undo').onclick = anairesi;
+  const orise = n => { diakopi(); erg = n; proto = null; ep.clear(); pl.textContent = ''; zog(); $('t-epi').setAttribute('aria-pressed', n === 'epi'); $('t-dia').setAttribute('aria-pressed', n === 'dia'); $('t-met').setAttribute('aria-pressed', n === 'met'); metr = false; sv.style.cursor = 'crosshair'; pes(n !== 'epi' ? 'Πρώτο σημείο: άκρο γραμμής ή κέντρο τροχού.' : leei()); };
+  $('t-epi').onclick = () => orise('epi'); $('t-dia').onclick = () => orise('dia'); $('t-met').onclick = () => orise('met'); $('t-del').onclick = sbise; $('t-undo').onclick = anairesi;
   $('t-kan').onclick = e => { const k = kan.style.display === 'none'; kan.style.display = k ? '' : 'none'; e.currentTarget.setAttribute('aria-pressed', k); };
   $('t-arxi').onclick = () => { diakopi(); kratise(); vale(ARXI); pes('Το σχέδιο όπως ήταν.'); };
   sv.addEventListener('keydown', ev => {
@@ -183,7 +190,7 @@ function plagia(g, p, bouma = true) {
     await kinisi(700, t => { pou(B[0] + (A[0] - B[0]) * t, B[1] + (A[1] - B[1]) * t); met(900 * (1 - t), -570 * (1 - t)); }, s); if (s.stop) return;
     met(0, 0); ep.clear(); zog();
     await kin(A, [AX[0], -505], 900); if (s.stop) return; await kin([AX[0], -505], [AX[1], -505], 900); if (s.stop) return;
-    dia = [{ a: [AX[0], -505], b: [AX[1], -505] }]; zogD(); sen = null; pl.textContent = ''; pes('5130 mm, από κέντρο σε κέντρο. Σειρά σας.');
+    dia = [{ a: [AX[0], -505], b: [AX[1], -505] }]; zogD(); sen = null; pl.textContent = ''; pes('5130 mm, από κέντρο σε κέντρο τροχού.');
   });
 }
 
@@ -202,8 +209,9 @@ function plagia(g, p, bouma = true) {
     e.textContent = '';
     if (k === 'dif' || k === 'la') { const x = (AX[0] + AX[1]) / 2; el('rect', { x: x - 1150, y: 760, width: 2300, height: 430, rx: 60, fill: XR[k][0] }, e); el('text', { x, y: 1060, 'text-anchor': 'middle', 'font-size': 270, 'font-weight': 600, fill: '#021B3A' }, e).textContent = `≠ σχέδιο ${SX}`; }
     kat.style.setProperty('--x', XR[k][1]);
-    const T = { ok: ['Συμφωνεί με το σχέδιο', `Διαφορά ${p}. Ως 2 % τη δέχεται χωρίς σχόλιο.`], dif: ['Διαφέρει από το σχέδιο', `${f(v)} στη λίστα, ${SX} στο σχέδιο (${p}). Σας ρωτά ποιο από τα δύο ισχύει.`],
-      kl: ['Δεν έχει μετρηθεί', 'Η τιμή βγήκε μόνο από την κλίμακα. Μένει σημειωμένη μέχρι να τη μετρήσετε στο όχημα.'], la: ['Πιθανό λάθος', `Απόκλιση ${p}. Κοκκινίζει και το γράφει πριν από το PDF, μέχρι να τη διορθώσετε ή να την αποδεχτείτε.`] }[k];
+    $('apo-d').style.transform = `translateX(${Math.max(-.35, Math.min(.35, a)) / .7 * 100}%)`; $('apo-d').classList.toggle('kl', kl);
+    const T = { ok: ['Συμφωνεί με το σχέδιο', `Σχετική απόκλιση ${p}, εντός του ορίου ±2 %.`], dif: ['Διαφέρει από το σχέδιο', `Λίστα ${f(v)}, σχέδιο ${SX} mm, απόκλιση ${p}. Ζητείται ποια από τις δύο τιμές ισχύει.`],
+      kl: ['Δεν έχει μετρηθεί', 'Η τιμή προκύπτει μόνο από την κλίμακα του σχεδίου. Φέρει σήμανση ώσπου να μετρηθεί στο όχημα.'], la: ['Πιθανό λάθος', `Απόκλιση ${p}, εκτός του ορίου ±25 %. Αναφέρεται πριν από το PDF, ώσπου να διορθωθεί ή να γίνει ρητά αποδεκτή.`] }[k];
     kat.textContent = ''; const b = document.createElement('b'); b.textContent = T[0]; kat.append(b, T[1]);
   }
   met.oninput = klim.onchange = ananeosi; ananeosi();
@@ -211,36 +219,4 @@ function plagia(g, p, bouma = true) {
   otan(sv, .5, async () => { if (hrema) return; const s = { get stop() { return agg; } }; await kinisi(1500, t => { met.value = SX + 420 * t; ananeosi(); }, s); });
 }
 
-/* ======================================================= το φύλλο */
-{
-  const sv = $('fx'), I = '#10243C', K = 1 / 42, li = [...$('bim').children];
-  const pin = (x, y, w, h, s = .35) => el('rect', { x, y, width: w, height: h, fill: 'none', stroke: I, 'stroke-width': s }, sv);
-  const kei = (x, y, t, s, a = 'start', p = sv, b = 400) => { const e = el('text', { x, y, 'font-size': s, fill: I, 'text-anchor': a, 'font-weight': b }, p); e.textContent = t; return e; };
-  pin(15, 5, 400, 287); pin(20, 10, 390, 277, .8);
-  for (let i = 0; i < 8; i++) { kei(20 + 390 / 8 * (i + .5), 9, i + 1, 3.6, 'middle'); kei(20 + 390 / 8 * (i + .5), 291, i + 1, 3.6, 'middle'); if (i) el('path', { d: `M${20 + 390 / 8 * i} 5v5M${20 + 390 / 8 * i} 287v5`, stroke: I, 'stroke-width': .35 }, sv); }
-  'ABCDEF'.split('').forEach((c, i) => { kei(17.5, 10 + 277 / 6 * (i + .5) + 1.3, c, 3.6, 'middle'); kei(412.5, 10 + 277 / 6 * (i + .5) + 1.3, c, 3.6, 'middle'); if (i) el('path', { d: `M15 ${10 + 277 / 6 * i}h5M410 ${10 + 277 / 6 * i}h5`, stroke: I, 'stroke-width': .35 }, sv); });
-  const P = [40, 206], O = [340, 206];
-  const a = el('g', { class: 'gr' }, sv), b = el('g', { class: 'gr' }, sv);
-  plagia(a, 10); el('path', { d: olo(OPISTHIA), 'stroke-width': 10 }, b);
-  const ds = [[EMPROS, AX[0], 0], [AX[0], AX[1], 0], [AX[1], AX[2], 0], [AX[2], PISO, 0], [EMPROS, PISO, 1]].map(([u, v, s]) => { const g = el('g', {}, sv); diastasi(g, [P[0] + u * K, P[1]], [P[0] + v * K, P[1]], P[1] + 10 + 9 * s, true, String(v - u), '#B24C0A', .0165, .28); return g; });
-  { const g = el('g', {}, sv); diastasi(g, [O[0] - 2240 * K, O[1] - 40 * K], [O[0] + 2240 * K, O[1] - 40 * K], O[1] + 10, true, '4480', '#B24C0A', .0165, .28); ds.push(g); }
-  const tit = [kei(P[0] + 110, 26, 'ΑΡΙΣΤΕΡΗ ΠΛΑΓΙΑ ΟΨΗ (1:42)', 4, 'middle', sv, 600), kei(O[0], 110, 'ΟΠΙΣΘΙΑ ΟΨΗ', 4, 'middle', sv, 600)];
-  tit[0].textContent = 'ΑΡΙΣΤΕΡΗ ΠΛΑΓΙΑ ΟΨΗ';
-  const t = el('g', {}, sv);
-  el('rect', { x: 230, y: 251, width: 180, height: 36, fill: '#fff', stroke: I, 'stroke-width': .8 }, t);
-  el('path', { d: 'M285 251v36M285 264h125M285 275h125M322 275v12M352 275v12', stroke: I, 'stroke-width': .35 }, t);
-  for (const [x, y, s, z, w] of [[233, 258, 'ΟΨΙΣ', 5, 700], [233, 265, 'Φύλλο επίδειξης', 3.4, 400], [287, 255, 'Τίτλος σχεδίου', 2.6, 400], [287, 261.5, 'ΓΕΡΑΝΟΦΟΡΟ ΤΡΙΩΝ ΑΞΟΝΩΝ', 4.4, 700], [287, 271.5, 'Πλάγια και οπίσθια όψη', 3.8, 500], [287, 279, 'Μέγεθος', 2.6, 400], [287, 284.5, 'Α3', 4, 600], [324, 279, 'Φύλλο', 2.6, 400], [324, 284.5, '1/1', 4, 600], [354, 279, 'Μονάδες', 2.6, 400], [354, 284.5, 'mm', 4, 600]]) kei(x, y, s, z, 'start', t, w);
-
-  /** u: 0 έως 4, ένα βήμα ανά στοιχείο της λίστας. */
-  function stathmi(u) {
-    const o = i => omala(Math.min(Math.max(u - i, 0), 1)), k = .62 + .38 * o(1), v = o(0);
-    a.setAttribute('transform', `translate(${P[0] - 60 * (1 - v) + 40 * (1 - o(1))} ${P[1] - 14 * (1 - o(1))}) scale(${K * k})`); a.style.opacity = v;
-    b.setAttribute('transform', `translate(${O[0] + 60 * (1 - v)} ${O[1] - 14 * (1 - o(1))}) scale(${K * (1.35 - .35 * o(1))})`); b.style.opacity = v;
-    ds.forEach((g, i) => { g.style.opacity = omala(Math.min(Math.max((u - 2) * 2.2 - i * .2, 0), 1)); });
-    tit.forEach(q => { q.style.opacity = o(1); }); t.style.opacity = o(3); t.setAttribute('transform', `translate(0 ${10 * (1 - o(3))})`);
-    li.forEach((q, i) => q.classList.toggle('on', u > i + .4));
-  }
-  stathmi(4);
-  if (!hrema) { stathmi(0); otan(sv, .35, () => kinisi(5200, t => stathmi(4 * t))); }
-}
 }
