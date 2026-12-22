@@ -45,8 +45,8 @@ function plagia(g, p, bouma = true) {
   const sv = $('sx'), kan = el('g', {}, sv), gg = el('g', { class: 'gr' }, sv), gd = el('g', {}, sv), pl = el('g', {}, sv), min = $('min');
   const VB = [-500, -7900, 10600, 9700];
   // το πλέγμα ξεπερνά το σχέδιο, ώστε να γεμίζει και σε φαρδιά οθόνη
-  for (const [H, a, z] of [[0, -9250, 18750], [1, -7900, 1850]]) for (let q = a, i = 0; q <= z; q += 250, i++)
-    el('path', { d: H ? `M-9250 ${q}H18750` : `M${q} -7900V1800`, stroke: i % 5 ? '#DCE7F3' : '#B4CBE4', 'stroke-width': 8 }, kan);
+  for (const [H, a, z] of [[0, -14250, 23750], [1, -7900, 1850]]) for (let q = a, i = 0; q <= z; q += 250, i++)
+    el('path', { d: H ? `M-14250 ${q}H23750` : `M${q} -7900V1800`, stroke: i % 5 ? '#DCE7F3' : '#B4CBE4', 'stroke-width': 8 }, kan);
 
   /** Διαδρομή → σημεία (καμπύλες με 6 τμήματα), άκρα και, αν είναι κύκλος, κέντρο. */
   const c0 = Math.cos(GON * Math.PI / 180), s0 = Math.sin(GON * Math.PI / 180);
@@ -110,7 +110,7 @@ function plagia(g, p, bouma = true) {
     return k;
   }
   const omada = i => G[i].b ? new Set(G.flatMap((g, j) => g.b && g.on ? [j] : [])) : new Set([i]);
-  const leei = () => ep.size ? `${ep.size} ${ep.size === 1 ? 'γραμμή επιλεγμένη' : 'γραμμές επιλεγμένες'}. Σύρετε για μετακίνηση, Delete ή «Διαγραφή» για σβήσιμο.` : 'Κλικ σε γραμμή ή σύρσιμο σε κενό για πλαίσιο.';
+  const leei = () => ep.size ? `${ep.size} ${ep.size === 1 ? 'γραμμή επιλεγμένη' : 'γραμμές επιλεγμένες'}. Σύρετε για μετακίνηση ή πατήστε «Διαγραφή».` : 'Πατήστε μια γραμμή ή σύρετε για να πιάσετε πολλές.';
   const simadi = q => { pl.textContent = ''; const r = 7 * px(); if (q) el('path', { d: `M${q[0] - r} ${q[1] - r}h${2 * r}v${2 * r}h${-2 * r}z`, fill: 'none', stroke: '#1565C0', 'stroke-width': 2.5 * px() }, pl); if (proto) el('circle', { cx: proto[0], cy: proto[1], r: 5 * px(), fill: '#B24C0A' }, pl); };
   const diakopi = () => { if (sen) { sen.stop = true; sen = null; pl.textContent = ''; } };
 
@@ -127,11 +127,11 @@ function plagia(g, p, bouma = true) {
         el('path', { d: `M${a}L${q}`, stroke: '#1565C0', 'stroke-width': 2.5 * px(), 'stroke-dasharray': `${9 * px()} ${6 * px()}`, fill: 'none' }, pl);
         for (const c of [a, q]) el('circle', { cx: c[0], cy: c[1], r: 5 * px(), fill: '#1565C0' }, pl);
         metr = true;
-        return pes(`Απόσταση ${Math.round(Math.hypot(dx, dy))} mm · ΔΧ ${Math.round(dx)} · ΔΥ ${Math.round(dy)} · γωνία ${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1).replace('.', ',')}°. Δεν τυπώνεται.`);
+        return pes(`Απόσταση ${Math.round(Math.hypot(dx, dy))} mm, γωνία ${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1).replace('.', ',')}°. Δεν τυπώνεται.`);
       }
       kratise(); dia.push({ a, b: q }); if (dia.length > 3) dia.shift(); zogD();
       const H = Math.abs(q[0] - a[0]) >= Math.abs(q[1] - a[1]);
-      return pes(`${Math.round(Math.abs(H ? q[0] - a[0] : q[1] - a[1]))} mm, ακριβώς από τις συντεταγμένες του σχεδίου.`);
+      return pes(`${Math.round(Math.abs(H ? q[0] - a[0] : q[1] - a[1]))} mm, όσο ακριβώς και στο σχέδιο.`);
     }
     const i = konta(p, r);
     if (i >= 0) {
@@ -149,7 +149,7 @@ function plagia(g, p, bouma = true) {
       if (!syr.ok && Math.hypot(dx, dy) < 5 * px()) return;
       if (!syr.ok) { kratise(); syr.ok = true; }
       for (const [j, x, y] of syr.arx) { G[j].dx = Math.round(x + dx); G[j].dy = Math.round(y + dy); }
-      zog(); pes(`Χωριστό κομμάτι, ΔΧ ${Math.round(dx)} ΔΥ ${Math.round(-dy)} mm.`);
+      zog(); pes('Το κομμάτι μετακινείται. Η «Αναίρεση» το φέρνει πίσω.');
     } else { pl.textContent = ''; syr.q = p; el('rect', { x: Math.min(p[0], syr.p[0]), y: Math.min(p[1], syr.p[1]), width: Math.abs(dx), height: Math.abs(dy), fill: '#1565C022', stroke: '#1565C0', 'stroke-width': 1.5 * px() }, pl); }
   });
   const telos = () => {
@@ -186,7 +186,7 @@ function plagia(g, p, bouma = true) {
     await kin([8600, -1500], A, 900); if (s.stop) return;
     ep = omada(PLAGIA.length); zog(); pes(`${ep.size} γραμμές επιλεγμένες: η μπούμα.`); await per(500); if (s.stop) return;
     const met = (dx, dy) => { for (const j of ep) { G[j].dx = dx; G[j].dy = dy; } zog(); };
-    await kin(A, B, 900, met); if (s.stop) return; pes('Χωριστό κομμάτι, στην ίδια κλίμακα.'); await per(700); if (s.stop) return;
+    await kin(A, B, 900, met); if (s.stop) return; pes('Μετακινείται χωριστά από το υπόλοιπο σχέδιο.'); await per(700); if (s.stop) return;
     await kinisi(700, t => { pou(B[0] + (A[0] - B[0]) * t, B[1] + (A[1] - B[1]) * t); met(900 * (1 - t), -570 * (1 - t)); }, s); if (s.stop) return;
     met(0, 0); ep.clear(); zog();
     await kin(A, [AX[0], -505], 900); if (s.stop) return; await kin([AX[0], -505], [AX[1], -505], 900); if (s.stop) return;
@@ -201,17 +201,16 @@ function plagia(g, p, bouma = true) {
   const XR = { ok: ['#fff', '#2E7D32'], dif: ['#FFA45C', '#B24C0A'], kl: ['#7FC0FF', '#1565C0'], la: ['#FF8A80', '#C62828'] };
   const f = n => String(n);
   function ananeosi() {
-    const kl = klim.checked, v = kl ? SX : +met.value, a = v / SX - 1, p = (a > 0 ? '+' : '−') + Math.abs(a * 100).toFixed(1).replace('.', ',') + ' %';
+    const kl = klim.checked, v = kl ? SX : +met.value, a = v / SX - 1;
     met.disabled = kl; if (kl) met.value = SX;
     const k = kl ? 'kl' : Math.abs(a) > .25 ? 'la' : Math.abs(a) > .02 ? 'dif' : 'ok';
     $('met-o').textContent = f(v) + ' mm';
-    diastasi(d, [AX[0], -505], [AX[1], -505], 620, true, f(v), XR[k][0], 1.35, 18);
+    diastasi(d, [AX[0], -505], [AX[1], -505], 620, true, f(v), XR[k][0], 1, 13);
     e.textContent = '';
-    if (k === 'dif' || k === 'la') { const x = (AX[0] + AX[1]) / 2; el('rect', { x: x - 1150, y: 760, width: 2300, height: 430, rx: 60, fill: XR[k][0] }, e); el('text', { x, y: 1060, 'text-anchor': 'middle', 'font-size': 270, 'font-weight': 600, fill: '#021B3A' }, e).textContent = `≠ σχέδιο ${SX}`; }
+    if (k === 'dif' || k === 'la') { const x = (AX[0] + AX[1]) / 2; el('rect', { x: x - 850, y: 730, width: 1700, height: 330, rx: 50, fill: XR[k][0] }, e); el('text', { x, y: 965, 'text-anchor': 'middle', 'font-size': 200, 'font-weight': 600, fill: '#021B3A' }, e).textContent = `≠ σχέδιο ${SX}`; }
     kat.style.setProperty('--x', XR[k][1]);
-    $('apo-d').style.transform = `translateX(${Math.max(-.35, Math.min(.35, a)) / .7 * 100}%)`; $('apo-d').classList.toggle('kl', kl);
-    const T = { ok: ['Συμφωνεί με το σχέδιο', `Σχετική απόκλιση ${p}, εντός του ορίου ±2 %.`], dif: ['Διαφέρει από το σχέδιο', `Λίστα ${f(v)}, σχέδιο ${SX} mm, απόκλιση ${p}. Ζητείται ποια από τις δύο τιμές ισχύει.`],
-      kl: ['Δεν έχει μετρηθεί', 'Η τιμή προκύπτει μόνο από την κλίμακα του σχεδίου. Φέρει σήμανση ώσπου να μετρηθεί στο όχημα.'], la: ['Πιθανό λάθος', `Απόκλιση ${p}, εκτός του ορίου ±25 %. Αναφέρεται πριν από το PDF, ώσπου να διορθωθεί ή να γίνει ρητά αποδεκτή.`] }[k];
+    const T = { ok: ['Συμφωνεί με το σχέδιο', 'Όλα καλά, δεν χρειάζεται κάτι.'], dif: ['Δεν ταιριάζει με το σχέδιο', `Γράψατε ${f(v)}, το σχέδιο δείχνει ${SX}. Σας ρωτά ποιο από τα δύο ισχύει.`],
+      kl: ['Δεν έχει μετρηθεί', 'Παίρνει την τιμή από το σχέδιο και τη σημειώνει, για να θυμάστε να τη μετρήσετε.'], la: ['Μάλλον είναι λάθος', 'Η διαφορά είναι πολύ μεγάλη. Κοκκινίζει ώσπου να το διορθώσετε ή να πείτε ότι ισχύει.'] }[k];
     kat.textContent = ''; const b = document.createElement('b'); b.textContent = T[0]; kat.append(b, T[1]);
   }
   met.oninput = klim.onchange = ananeosi; ananeosi();
