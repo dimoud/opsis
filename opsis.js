@@ -44,7 +44,7 @@ function plagia(g, p, bouma = true) {
 {
   const sv = $('sx'), kan = el('g', {}, sv), gg = el('g', { class: 'gr' }, sv), gd = el('g', {}, sv), pl = el('g', {}, sv), min = $('min');
   const VB = [-500, -7900, 10600, 9700];
-  // ο κάναβος ξεπερνά το σχέδιο, ώστε να γεμίζει και σε φαρδιά οθόνη
+  // το πλέγμα ξεπερνά το σχέδιο, ώστε να γεμίζει και σε φαρδιά οθόνη
   for (const [H, a, z] of [[0, -9250, 18750], [1, -7900, 1850]]) for (let q = a, i = 0; q <= z; q += 250, i++)
     el('path', { d: H ? `M-9250 ${q}H18750` : `M${q} -7900V1800`, stroke: i % 5 ? '#DCE7F3' : '#B4CBE4', 'stroke-width': 8 }, kan);
 
