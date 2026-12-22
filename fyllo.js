@@ -74,7 +74,7 @@ const fonts = Promise.all(['500', '600', '700'].map(w => document.fonts.load(`${
   const lg = n => Math.log(n / 5) / Math.log(8);
   const tik = SK.map(n => { const e = document.createElement('span'); e.textContent = `1:${n}`; e.style.left = lg(n) * 100 + '%'; ax.append(e); return e; });
   const hx = XC + (HUB[0] - CX) / 40, hy = BASE + HUB[1] / 40;     // κέντρο ομοιοθεσίας: ο εμπρός τροχός μένει ακίνητος
-  let o = {}, pt = 0, eis = hrema ? 1 : 0, vima = -1, typ = 0, desk = null, plax = 0;
+  let o = {}, pt = 0, eis = hrema ? 1 : 0, vima = -1, typ = 0, kyma = 0, desk = null, plax = 0;
 
   function diataxi() {
     desk = sec.classList.contains('sk-kylisi');
@@ -129,22 +129,36 @@ const fonts = Promise.all(['500', '600', '700'].map(w => document.fonts.load(`${
     if (ty > 0) { c.save(); c.beginPath(); orth(0, 0, W * ty, H); c.clip(); c.fillStyle = '#fff'; c.fillRect(0, 0, CW, CH); perie(TY, n, u); c.restore(); }
     if (ty > 0 && ty < 1) gram(c, o, [[W * ty, -3, W * ty, H + 3]], .8, SX.di);
     c.restore();
+    if (kyma > 0 && pt < .02) { c.strokeStyle = SX.di; c.lineWidth = 1.5 * o.r; c.globalAlpha = (1 - kyma) * .9; c.beginPath(); c.arc(o.X + hx * o.s, o.Y + hy * o.s, (505 + 260 * (1 - (1 - kyma) ** 2)) / 5 * o.s, 0, 7); c.stroke(); c.globalAlpha = 1; }
     if (eis > 0 && eis < 1) { c.strokeStyle = '#F2A65A'; c.globalAlpha = 1 - eis; c.lineWidth = 1.5 * o.r; c.beginPath(); c.arc(o.X + hx * o.s, o.Y + hy * o.s, eis * eis * Math.hypot(CW, CH), 0, 7); c.stroke(); c.globalAlpha = 1; }
     // κείμενα και κανόνας κλίμακας
     const v = p < .12 ? 0 : p < .22 ? 1 : p < .6 ? 2 : p < .79 ? 3 : 4;
-    if (v !== vima) { vima = v; T.forEach((e, i) => e.classList.toggle('on', i === v)); }
+    if (v !== vima) { vima = v; T.forEach((e, i) => { e.classList.toggle('on', i === v); e.classList.toggle('nun', i === Math.max(v, 1)); }); for (const b of $('sk-n').children) b.setAttribute('aria-pressed', +b.dataset.v === Math.max(v, 1)); }
     $('sk-d').style.transform = `translateX(${lg(n) * plax}px)`;
     const s = SK.filter(q => q <= n * 1.004).pop();
     if (s !== typ) {
       typ = s; tik.forEach((e, i) => e.classList.toggle('on', SK[i] === s));
       const a = MH / s, b = YH / s;
-      $('sk-a').textContent = `Όψη σε 1:${s}: ${mm(a)} × ${mm(b)} mm · πλαίσιο Α3: 390 × 277 mm`;
+      $('sk-a').innerHTML = `Όψη σε 1:${s}: ${mm(a)} × ${mm(b)} mm<span class="mk"> · πλαίσιο Α3: 390 × 277 mm</span>`;
       $('sk-v').textContent = s === 40 ? 'χωρά' : a > 390 || b > 277 ? 'δεν χωρά' : 'δεν μένει χώρος για διαστάσεις και πινακάκι';
     }
   }
-  K.skini(sec, { grapse: p => { pt = p; if (desk === sec.classList.contains('sk-kylisi')) zog(); else diataxi(); }, telos: 1, diarkeia: 9000 });
+  /* Κινητό: το πάτημα σε βήμα παίζει μόνο εκείνο, με χρόνο. */
+  let diko = 0;
+  $('sk-n').onclick = ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const [a, z, ms] = { 1: [.12, .2, 700], 2: [.22, .599, 3200], 3: [.605, .789, 2400], 4: [.79, 1, 2200] }[b.dataset.v], d = ++diko, t0 = performance.now();
+    if (hrema) { pt = z; return zog(); }
+    (function k(t) { if (d !== diko) return; const u = K.clamp((t - t0) / ms, 0, 1); pt = K.lerp(a, z, u); zog(); if (u < 1) requestAnimationFrame(k); })(t0);
+  };
+  sec.classList.add('sk-js');
+  K.skini(sec, { grapse: p => { if (diko && !sec.classList.contains('sk-kylisi')) return; pt = p; if (desk === sec.classList.contains('sk-kylisi')) zog(); else diataxi(); }, telos: 1, diarkeia: 9000 });
   new ResizeObserver(diataxi).observe(sec.querySelector('.sk-pin')); fonts.then(zog);
   if (!hrema) { const t0 = performance.now(); (function k(t) { eis = K.clamp((t - t0) / 1700, 0, 1); if (eis === 1 || pt < .3) zog(); if (eis < 1) requestAnimationFrame(k); })(t0); }
+  if (!hrema) setInterval(() => {
+    if (!desk || pt > .02 || !fan || document.hidden) return; const t0 = performance.now();
+    (function k(t) { kyma = K.clamp((t - t0) / 1800, 0, 1); if (kyma === 1 || pt > .02) kyma = 0; zog(); if (kyma || t - t0 < 20) requestAnimationFrame(k); })(t0);
+  }, 6000);
 }
 
 /* ======================================================= χαρτί, διάταξη, κλίμακα */
@@ -224,5 +238,13 @@ const fonts = Promise.all(['500', '600', '700'].map(w => document.fonts.load(`${
   sv.addEventListener('keydown', ev => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key]; if (d) { ev.preventDefault(); vale(P[0] + d[0] * 150, P[1] + d[1] * 150); } });
   $('l-k').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const a = n, z = +b.dataset.v, t0 = performance.now(); if (hrema) { n = z; return zog(); } (function k(t) { const u = K.clamp((t - t0) / 500, 0, 1); n = u < 1 ? a * Math.pow(z / a, K.smooth(u)) : z; zog(); tit.textContent = `ΛΕΠΤΟΜΕΡΕΙΑ Α (1:${z})`; for (const q of $('l-k').children) q.setAttribute('aria-pressed', +q.dataset.v === z); if (u < 1) requestAnimationFrame(k); })(t0); };
   kin.addEventListener('change', diataxi); diataxi();
+}
+
+/* Κινητό: τα χαρακτηριστικά κλειστά εκτός από το πρώτο· το στιγμιότυπο ξεκινά από το φύλλο. */
+{
+  const m = matchMedia('(max-width:620px)'), D = [...document.querySelectorAll('.dyn details')], f = document.querySelector('.real figure');
+  const vale = () => { D.forEach((d, i) => { d.open = !m.matches || !i; d.querySelector('summary').tabIndex = m.matches ? 0 : -1; }); if (m.matches) f.scrollLeft = 240; };
+  m.addEventListener('change', vale); vale(); f.querySelector('img').addEventListener('load', () => { if (m.matches) f.scrollLeft = 240; });
+  D.forEach(d => d.querySelector('summary').addEventListener('click', e => { if (!m.matches) e.preventDefault(); }));
 }
 }
