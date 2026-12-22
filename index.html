@@ -5,67 +5,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ΟΨΙΣ, σχεδιαστήριο οχημάτων</title>
 <meta name="claude:search" content="Σελίδα παρουσίασης του προγράμματος ΟΨΙΣ, που στήνει σχέδια οχημάτων σε φύλλα Α4 έως Α0 με διαστάσεις και PDF. Με την κύλιση ένα γερανοφόρο σμικρύνεται ώσπου να χωρέσει στο φύλλο. Ο επισκέπτης αλλάζει χαρτί και διάταξη και βλέπει την κλίμακα, επιλέγει, σβήνει και μετακινεί γραμμές ενός γερανοφόρου, βάζει διαστάσεις και βλέπει πώς ελέγχονται οι τιμές. Σκούρο μπλε σχέδιο μηχανικού, λευκά φύλλα, πορτοκαλί διαστάσεις.">
-<meta name="description" content="Επίδειξη του ΟΨΙΣ: ανοίγει σχέδια οχημάτων από AutoCAD ή εικόνες, βάζει τα μέτρα και βγάζει φύλλα από Α4 έως Α0. Με δοκιμές μέσα στη σελίδα.">
+<meta name="description" content="Επίδειξη του ΟΨΙΣ, σχεδιαστικού προγράμματος για οχήματα: ανοίγει DWG, DXF και εικόνες, διορθώνει γραμμές, βάζει μέτρα και βγάζει φύλλα από Α4 έως Α0.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="ΟΨΙΣ, σχεδιαστήριο οχημάτων">
-<meta property="og:description" content="Από σχέδιο AutoCAD ή εικόνα σε έτοιμο φύλλο με μέτρα, από Α4 έως Α0.">
+<meta property="og:description" content="Σαν το AutoCAD, φτιαγμένο για σχέδια οχημάτων.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/advent-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="opsis.css?v=9ce56127">
+<link rel="stylesheet" href="opsis.css?v=1a04edc4">
 </head>
 <body>
-<a class="skip" href="#dokimi">Στη δοκιμή</a>
+<a class="skip" id="t-skip" href="#dokimi">Στη δοκιμή</a>
 
-<header class="top"><a class="sima" href="#arxi">ΟΨΙΣ</a><a href="#dokimi">Δοκιμή</a></header>
+<header class="top"><a class="sima" href="#arxi">ΟΨΙΣ</a><a href="#dokimi" id="t-dok">Δοκιμή</a></header>
 
 <main>
 <section class="film" id="arxi">
   <div class="stage">
     <canvas id="cv" role="img" aria-label="Ένα γερανοφόρο που αλλάζει με την κύλιση: από εικόνα γίνεται γραμμές, παίρνει μέτρα, μεγεθύνεται, καθρεφτίζεται και μπαίνει σε φύλλο"></canvas>
-    <article class="proto"><h1>ΟΨΙΣ</h1><p>Σχέδια οχημάτων, από την εικόνα ως το έτοιμο φύλλο.</p><span class="kyl" aria-hidden="true">Κυλήστε</span></article>
-    <article><h2>Ανοίγει ό,τι έχετε</h2><p>Εικόνα ή σχέδιο από το AutoCAD. Δεν χρειάζεται να έχετε το AutoCAD.</p></article>
-    <article><h2>Κάθε γραμμή αλλάζει</h2><p>Πιάνετε ένα κομμάτι και το μετακινείτε, το κόβετε ή το σβήνετε.</p></article>
-    <article><h2>Βάζει τα μέτρα</h2><p>Βρίσκει μόνο του τους τροχούς και τα άκρα του οχήματος.</p></article>
-    <article><h2>Πιάνει τα λάθη</h2><p>Αν ένα μέτρο δεν ταιριάζει με το σχέδιο, σας το λέει πριν τυπώσετε.</p></article>
-    <article><h2>Μεγεθύνει τη λεπτομέρεια</h2><p>Κυκλώνετε ένα σημείο και το δείχνει δίπλα, μεγάλο.</p></article>
-    <article><h2>Από τη μισή, ολόκληρη</h2><p>Σχεδιάζετε τη μία πλευρά και καθρεφτίζει την άλλη.</p></article>
-    <article class="xartia"><h2><span id="x-m">Α4</span> <span id="x-k">1:60</span></h2><p>Όσο μεγαλώνει το χαρτί, μεγαλώνει και το όχημα.</p>
-      <div class="xb"><div id="x-b" role="group" aria-label="Μέγεθος χαρτιού"></div><button id="x-o" aria-pressed="false">Όρθιο</button></div></article>
-    <article class="fin"><h2>Έτοιμο για εκτύπωση</h2><p>Ένα φύλλο ή όλα μαζί, σε PDF ή κατευθείαν στον εκτυπωτή.</p></article>
-    <i class="pro" id="pro" aria-hidden="true"></i>
-  </div>
-</section>
-
-<section class="dok" id="dokimi">
-  <div class="w">
-    <h2>Δοκιμάστε το</h2>
-    <p>Πιάστε την μπούμα, σβήστε γραμμές, βάλτε ένα μέτρο.</p>
-    <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής">
-      <button id="t-epi" aria-pressed="true">Γραμμές</button><button id="t-dia" aria-pressed="false">Διάσταση</button><button id="t-met" aria-pressed="false">Μέτρηση</button>
-      <button id="t-del">Διαγραφή</button><button id="t-undo">Αναίρεση</button><button id="t-kan" aria-pressed="false">Πλέγμα</button><button id="t-arxi">Από την αρχή</button>
-    </div>
     <svg id="sx" viewBox="-500 -7500 10600 8900" tabindex="0" role="img" aria-label="Σχέδιο γερανοφόρου. Κλικ σε γραμμή για επιλογή, Delete για διαγραφή, σύρσιμο για μετακίνηση."></svg>
-    <p class="min" id="min" role="status">Πατήστε μια γραμμή ή σύρετε για να πιάσετε πολλές.</p>
-  </div>
-</section>
-
-<section class="ako">
-  <div class="w">
-    <figure><a href="img/app3.webp" aria-label="Το στιγμιότυπο σε πλήρες μέγεθος"><img src="img/app3-1100.webp" srcset="img/app3-1100.webp 1100w, img/app3.webp 2250w" sizes="(max-width:800px) 100vw, 600px" width="2250" height="1320" loading="lazy" alt="Το παράθυρο του ΟΨΙΣ: αριστερά η λίστα με τα μέτρα, στη μέση το φύλλο, δεξιά οι ρυθμίσεις"></a></figure>
-    <div>
-      <h2>Και ακόμη</h2>
-      <ul>
-        <li>Σχήματα, γεμίσματα, βέλη και σημειώσεις</li>
-        <li>Πίνακες με αντιγραφή από Excel ή Word</li>
-        <li>Μοιράζει τις όψεις σε φύλλα</li>
-        <li>Σβήνει με πινέλο πάνω σε εικόνα</li>
-        <li>Μέτρα σε mm, cm ή m</li>
-        <li>Αντίγραφο ασφαλείας κάθε λεπτό</li>
-      </ul>
-    </div>
+    <article class="proto"><h1>ΟΨΙΣ</h1><p>Σαν το AutoCAD, φτιαγμένο για σχέδια οχημάτων.</p><span class="kyl" aria-hidden="true">Κυλήστε</span></article>
+    <article><h2>Ξεκινά από ό,τι έχετε</h2><p>Μια εικόνα του σχεδίου ή ένα αρχείο DWG ή DXF. Το AutoCAD δεν χρειάζεται να υπάρχει στον υπολογιστή σας.</p></article>
+    <article><h2>Πιάνει το σωστό σημείο</h2><p>Άκρο, μέσο, τομή, κέντρο: ο δείκτης κουμπώνει επάνω τους, όπως έχετε συνηθίσει στο AutoCAD.</p></article>
+    <article><h2>Η μπούμα χωριστά<kbd>G</kbd></h2><p>Διαλέγετε ένα κομμάτι και το πηγαίνετε αλλού. Το υπόλοιπο όχημα μένει στη θέση του.</p></article>
+    <article><h2>Κόψιμο και επέκταση<kbd>X</kbd></h2><p>Περνάτε πάνω από ό,τι περισσεύει και φεύγει ως την τομή. Με το Shift, η γραμμή φτάνει ως την επόμενη.</p></article>
+    <article><h2>Σχεδιάζετε πάνω στο όχημα<kbd>L</kbd></h2><p>Γραμμές, κύκλους, πολύγωνα και καμπύλες, με γραμμοσκίαση και σημειώσεις.</p></article>
+    <article><h2>Το μέτρο ορίζει το σχήμα<kbd>D</kbd></h2><p>Γράφετε 3,90 στη θέση του 3,20 και το κιβώτιο μακραίνει.</p></article>
+    <article><h2>Αυτόματα μέτρα</h2><p>Εντοπίζει τροχούς και άκρα, και γράφει το μήκος και τις αποστάσεις των αξόνων.</p></article>
+    <article><h2>Αν γράψετε λάθος μέτρο</h2><p>Εδώ γράφτηκε 5540, ενώ το σχέδιο δείχνει 5130. Το πρόγραμμα το σημειώνει και ρωτά ποιο ισχύει.</p></article>
+    <article><h2>Ο τροχός από κοντά<kbd>M</kbd></h2><p>Ένας κύκλος στο σημείο που σας ενδιαφέρει και η μεγέθυνσή του δίπλα, με δική της κλίμακα.</p></article>
+    <article><h2>Αρκεί η μισή όψη</h2><p>Την άλλη μισή τη δίνει ο κατοπτρισμός.</p></article>
+    <article class="xartia"><h2><span id="x-m">Α4</span> <span id="x-k">1:60</span></h2><p>Σε μεγαλύτερο χαρτί το όχημα βγαίνει μεγαλύτερο. Την κλίμακα τη βρίσκει το πρόγραμμα.</p>
+      <div class="xb"><div id="x-b" role="group" aria-label="Μέγεθος χαρτιού"></div><button id="x-o" aria-pressed="false">Όρθιο</button></div></article>
+    <article><h2>Έτοιμο για τον φάκελο</h2><p>Τυπώνετε ένα φύλλο ή βγάζετε όλη την υπόθεση σε PDF.</p></article>
+    <article><h2>Έτσι είναι στην οθόνη</h2><p>Αριστερά τα μέτρα, στη μέση το φύλλο. Δέχεται και πίνακες από το Excel, δουλεύει σε mm, cm ή m και κάθε λεπτό κρατά αντίγραφο.</p></article>
+    <article class="dokimi" id="dokimi"><h2>Η σειρά σας</h2><p class="min" id="min" role="status">Πατήστε μια γραμμή ή σύρετε για να πιάσετε πολλές.</p>
+      <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής"><button id="t-epi" aria-pressed="true">Γραμμές</button><button id="t-dia" aria-pressed="false">Διάσταση</button><button id="t-met" aria-pressed="false">Μέτρηση</button><button id="t-del">Διαγραφή</button><button id="t-undo">Αναίρεση</button><button id="t-kan" aria-pressed="false">Πλέγμα</button><button id="t-arxi">Από την αρχή</button></div></article>
+    <i class="pro" id="pro" aria-hidden="true"></i>
   </div>
 </section>
 </main>
@@ -73,11 +51,11 @@
 <footer>
   <div class="w">
     <p class="moto"><span lang="grc">ὄψις τῶν ἀδήλων τὰ φαινόμενα</span>, Αναξαγόρας</p>
-    <p>ΟΨΙΣ, έκδοση 18 · Τεχνικό Γραφείο Μουδιώτης · <a href="https://moudiotis.gr">moudiotis.gr</a><br>Επίδειξη, όχι προσφορά πώλησης.</p>
+    <p>ΟΨΙΣ, έκδοση 18 · Τεχνικό Γραφείο Μουδιώτης · <a href="https://moudiotis.gr">moudiotis.gr</a><br>Επίδειξη, όχι προσφορά πώλησης. Το AutoCAD είναι σήμα της Autodesk, που δεν έχει σχέση με το ΟΨΙΣ.</p>
   </div>
 </footer>
 <script src="geo.js?v=d9eff2e6"></script>
-<script src="film.js?v=ed8ebe4c"></script>
-<script src="opsis.js?v=87256de2"></script>
+<script src="film.js?v=c8d4218f"></script>
+<script src="opsis.js?v=ab8d3048"></script>
 </body>
 </html>

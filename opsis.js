@@ -118,10 +118,10 @@ function plagia(g, p, bouma = true) {
     if (ev.button) return; diakopi(); const p = mm(ev), r = (ev.pointerType === 'touch' ? 16 : 9) * px();
     if (erg !== 'epi') {
       const q = elxi(p, 2 * r);
-      if (!q) return pes('Δεν υπάρχει άκρο ή κέντρο εδώ. Τα σημεία λαμβάνονται πάντα από το σχέδιο.');
-      if (!proto) { metr = false; proto = q; simadi(q); return pes('Δεύτερο σημείο.'); }
+      if (!q) return pes('Εδώ δεν υπάρχει σημείο να πιάσει. Πλησιάστε ένα άκρο ή το κέντρο ενός τροχού.');
+      if (!proto) { metr = false; proto = q; simadi(q); return pes('Και το δεύτερο σημείο.'); }
       const a = proto; proto = null; pl.textContent = '';
-      if (Math.hypot(a[0] - q[0], a[1] - q[1]) < 5) return pes('Ίδιο σημείο. Ξεκινήστε πάλι.');
+      if (Math.hypot(a[0] - q[0], a[1] - q[1]) < 5) return pes('Πατήσατε δύο φορές το ίδιο σημείο. Ξεκινήστε από την αρχή.');
       if (erg === 'met') {
         const dx = q[0] - a[0], dy = a[1] - q[1];
         el('path', { d: `M${a}L${q}`, stroke: '#1565C0', 'stroke-width': 2.5 * px(), 'stroke-dasharray': `${9 * px()} ${6 * px()}`, fill: 'none' }, pl);
@@ -131,7 +131,7 @@ function plagia(g, p, bouma = true) {
       }
       kratise(); dia.push({ a, b: q }); if (dia.length > 3) dia.shift(); zogD();
       const H = Math.abs(q[0] - a[0]) >= Math.abs(q[1] - a[1]);
-      return pes(`${Math.round(Math.abs(H ? q[0] - a[0] : q[1] - a[1]))} mm, όσο ακριβώς και στο σχέδιο.`);
+      return pes(`${Math.round(Math.abs(H ? q[0] - a[0] : q[1] - a[1]))} mm.`);
     }
     const i = konta(p, r);
     if (i >= 0) {
@@ -149,26 +149,26 @@ function plagia(g, p, bouma = true) {
       if (!syr.ok && Math.hypot(dx, dy) < 5 * px()) return;
       if (!syr.ok) { kratise(); syr.ok = true; }
       for (const [j, x, y] of syr.arx) { G[j].dx = Math.round(x + dx); G[j].dy = Math.round(y + dy); }
-      zog(); pes('Το κομμάτι μετακινείται. Η «Αναίρεση» το φέρνει πίσω.');
+      zog(); pes('Αφήστε το όπου θέλετε. Με την «Αναίρεση» γυρίζει στη θέση του.');
     } else { pl.textContent = ''; syr.q = p; el('rect', { x: Math.min(p[0], syr.p[0]), y: Math.min(p[1], syr.p[1]), width: Math.abs(dx), height: Math.abs(dy), fill: '#1565C022', stroke: '#1565C0', 'stroke-width': 1.5 * px() }, pl); }
   });
   const telos = () => {
     if (syr && syr.ti === 'pla' && syr.q) {
       const [a, b] = [syr.p, syr.q], x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
       G.forEach((g, i) => { if (g.on && g.bb[0] + g.dx >= x0 && g.bb[2] + g.dx <= x1 && g.bb[1] + g.dy >= y0 && g.bb[3] + g.dy <= y1) ep.add(i); });
-      pl.textContent = ''; zog(); pes(ep.size ? leei() : 'Καμία γραμμή ολόκληρη μέσα στο πλαίσιο.');
+      pl.textContent = ''; zog(); pes(ep.size ? leei() : 'Το πλαίσιο δεν έκλεισε μέσα του καμία ολόκληρη γραμμή.');
     }
     syr = null;
   };
   sv.addEventListener('pointerup', telos);
   sv.addEventListener('pointercancel', () => { syr = null; pl.textContent = ''; });
 
-  const sbise = () => { diakopi(); if (!ep.size) return pes('Επιλέξτε πρώτα μια γραμμή.'); kratise(); const n = ep.size; for (const i of ep) G[i].on = false; ep.clear(); zog(); pes(`${n === 1 ? 'Σβήστηκε 1 γραμμή' : `Σβήστηκαν ${n} γραμμές`}. Η «Αναίρεση» τις φέρνει πίσω.`); };
-  const anairesi = () => { diakopi(); if (!ist.length) return pes('Δεν υπάρχει κάτι να αναιρεθεί.'); vale(ist.pop()); pes('Αναίρεση.'); };
-  const orise = n => { diakopi(); erg = n; proto = null; ep.clear(); pl.textContent = ''; zog(); $('t-epi').setAttribute('aria-pressed', n === 'epi'); $('t-dia').setAttribute('aria-pressed', n === 'dia'); $('t-met').setAttribute('aria-pressed', n === 'met'); metr = false; sv.style.cursor = 'crosshair'; pes(n !== 'epi' ? 'Πρώτο σημείο: άκρο γραμμής ή κέντρο τροχού.' : leei()); };
+  const sbise = () => { diakopi(); if (!ep.size) return pes('Διαλέξτε πρώτα μια γραμμή.'); kratise(); const n = ep.size; for (const i of ep) G[i].on = false; ep.clear(); zog(); pes(`${n === 1 ? 'Σβήστηκε 1 γραμμή' : `Σβήστηκαν ${n} γραμμές`}. Με την «Αναίρεση» επιστρέφουν.`); };
+  const anairesi = () => { diakopi(); if (!ist.length) return pes('Δεν έχετε αλλάξει κάτι ακόμη.'); vale(ist.pop()); pes('Πίσω ένα βήμα.'); };
+  const orise = n => { diakopi(); erg = n; proto = null; ep.clear(); pl.textContent = ''; zog(); $('t-epi').setAttribute('aria-pressed', n === 'epi'); $('t-dia').setAttribute('aria-pressed', n === 'dia'); $('t-met').setAttribute('aria-pressed', n === 'met'); metr = false; sv.style.cursor = 'crosshair'; pes(n !== 'epi' ? 'Πατήστε ένα άκρο ή το κέντρο ενός τροχού.' : leei()); };
   $('t-epi').onclick = () => orise('epi'); $('t-dia').onclick = () => orise('dia'); $('t-met').onclick = () => orise('met'); $('t-del').onclick = sbise; $('t-undo').onclick = anairesi;
   $('t-kan').onclick = e => { const k = kan.style.display === 'none'; kan.style.display = k ? '' : 'none'; e.currentTarget.setAttribute('aria-pressed', k); };
-  $('t-arxi').onclick = () => { diakopi(); kratise(); vale(ARXI); pes('Το σχέδιο όπως ήταν.'); };
+  $('t-arxi').onclick = () => { diakopi(); kratise(); vale(ARXI); pes('Το σχέδιο είναι ξανά όπως ήταν.'); };
   sv.addEventListener('keydown', ev => {
     if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); sbise(); }
     else if (ev.key === 'Escape') { proto = null; pl.textContent = ''; ep.clear(); zog(); pes(leei()); }
@@ -177,21 +177,21 @@ function plagia(g, p, bouma = true) {
   zog();
 
   /* Μία επίδειξη όταν φανεί: επιλογή μπούμας, απόσπαση, επιστροφή, διάσταση μεταξονίου. Σταματά με το πρώτο άγγιγμα. */
-  otan(sv, .45, async () => {
+  addEventListener('dokimi', async () => {
     if (hrema || ist.length || ep.size || erg !== 'epi') return;
     const s = sen = {}, per = ms => kinisi(ms, () => {}, s);
     const cur = el('path', { d: 'M0 0V420L105 330L175 490L250 455L180 300H310z', fill: '#10243C', stroke: '#fff', 'stroke-width': 26 }, pl);
     const pou = (x, y) => cur.setAttribute('transform', `translate(${x} ${y})`), kin = (a, b, ms, f) => kinisi(ms, t => { const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; pou(x, y); if (f) f(x - a[0], y - a[1]); }, s);
     const A = [5700, -5130], B = [6600, -5700]; pou(8600, -1500);
     await kin([8600, -1500], A, 900); if (s.stop) return;
-    ep = omada(PLAGIA.length); zog(); pes(`${ep.size} γραμμές επιλεγμένες: η μπούμα.`); await per(500); if (s.stop) return;
+    ep = omada(PLAGIA.length); zog(); pes(`Η μπούμα, ${ep.size} γραμμές.`); await per(500); if (s.stop) return;
     const met = (dx, dy) => { for (const j of ep) { G[j].dx = dx; G[j].dy = dy; } zog(); };
-    await kin(A, B, 900, met); if (s.stop) return; pes('Μετακινείται χωριστά από το υπόλοιπο σχέδιο.'); await per(700); if (s.stop) return;
+    await kin(A, B, 900, met); if (s.stop) return; pes('Το υπόλοιπο όχημα μένει στη θέση του.'); await per(700); if (s.stop) return;
     await kinisi(700, t => { pou(B[0] + (A[0] - B[0]) * t, B[1] + (A[1] - B[1]) * t); met(900 * (1 - t), -570 * (1 - t)); }, s); if (s.stop) return;
     met(0, 0); ep.clear(); zog();
     await kin(A, [AX[0], -505], 900); if (s.stop) return; await kin([AX[0], -505], [AX[1], -505], 900); if (s.stop) return;
-    dia = [{ a: [AX[0], -505], b: [AX[1], -505] }]; zogD(); sen = null; pl.textContent = ''; pes('5130 mm, από κέντρο σε κέντρο τροχού.');
-  });
+    dia = [{ a: [AX[0], -505], b: [AX[1], -505] }]; zogD(); sen = null; pl.textContent = ''; pes('5130 mm από τροχό σε τροχό. Συνεχίστε εσείς.');
+  }, { once: true });
 }
 
 }

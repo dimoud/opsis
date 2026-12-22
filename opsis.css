@@ -7,7 +7,7 @@
 html{scroll-padding-top:0;background:#001932}
 body{margin:0;color:var(--ink);font:400 16px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
 .w{width:min(1040px,100% - 40px);margin-inline:auto}
-h1,h2{font-family:Advent,Commissioner,sans-serif;font-weight:500;line-height:1.1;margin:0}h2{font-size:32px}
+h1,h2{font-family:Advent,Commissioner,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:32px}
 p{margin:0}a{color:inherit}
 :focus-visible{outline:2px solid var(--por);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
@@ -15,7 +15,7 @@ p{margin:0}a{color:inherit}
 .top a{text-decoration:none;font-size:14px;padding:12px 0;pointer-events:auto;transition:opacity .4s}.top .sima{font:500 20px/1 Advent,sans-serif;letter-spacing:.08em}
 .fos .top{color:var(--ink)}.kato .top a,.proti .top .sima{opacity:0;pointer-events:none}
 
-.film{height:1250svh;color:#fff}
+.film{height:2050svh;color:#fff}
 .stage{position:sticky;top:0;height:100svh;overflow:clip;background:#001932}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage article{position:absolute;left:max(20px,(100vw - 1040px)/2);bottom:9svh;width:min(440px,100% - 40px);opacity:0;visibility:hidden;will-change:transform,opacity}
@@ -30,31 +30,26 @@ p{margin:0}a{color:inherit}
 .xb button{height:40px;padding:0 13px;border:0;background:none;color:#BCD2E8;font:500 15px/1 Commissioner,sans-serif;cursor:pointer;border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
 #x-b button:first-child{margin-left:-13px}.xb button:hover{color:#fff}.xb button[aria-pressed=true]{color:#fff;border-color:var(--por)}
 
-.dok,.ako{background:#E9EFF5}
-.dok{padding:44px 0 30px;text-align:center}
-.dok p{color:var(--mut);margin-top:6px}
-.erg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;margin-top:14px}
-.erg button{height:40px;padding:0 12px;border:0;background:none;color:var(--mut);font:500 14.5px/1 Commissioner,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
+/* δοκιμή, μέσα στην ίδια σκηνή */
+#sx{position:absolute;display:block;opacity:0;visibility:hidden;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;transition:opacity .25s}
+.pro{transition:opacity .4s}.film.dok .pro{opacity:0}.film.dok #sx{opacity:1;visibility:visible}#sx:focus-visible{outline:1px dashed #9FB3C8;outline-offset:-2px}
+.stage .dokimi{width:min(680px,100% - 40px);bottom:5svh}.dokimi .min{min-height:24px}
+.erg{display:flex;flex-wrap:wrap;gap:0 4px;margin:8px 0 0 -11px}
+.erg button{height:42px;padding:0 11px;border:0;background:none;color:var(--mut);font:500 14.5px/1 Commissioner,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
 .erg button:hover{color:var(--ink)}.erg button[aria-pressed=true]{color:var(--ink);border-color:var(--por-d)}
-#sx{display:block;width:100%;height:min(56svh,480px);margin-top:8px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
-.dok .min{font-size:14px;min-height:21px}
+kbd{display:inline-block;margin-left:12px;padding:0 7px;min-width:25px;height:25px;font:500 13px/23px Commissioner,sans-serif;text-align:center;border:1px solid #5E83AB;border-radius:5px;color:#BCD2E8;vertical-align:.28em}
 svg text{font-family:Commissioner,sans-serif}
 .gr{fill:none;stroke:var(--ink);stroke-linejoin:round;stroke-linecap:round}.gr .ep{stroke:#E8590C}.gr .pa{stroke:var(--mple)}
 
-.ako{padding:34px 0 60px}
-.ako .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center}
-.ako figure{margin:0}.ako img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 40px -18px rgba(2,27,58,.5)}
-.ako ul{list-style:none;padding:0;margin:12px 0 0;color:var(--mut)}.ako li{padding:5px 0}
-footer{background:#E9EFF5;color:var(--mut);padding:0 0 28px;font-size:14px}
+footer{background:#E9EFF5;color:var(--mut);padding:26px 0 28px;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:end}.moto{color:var(--ink);font-size:16px}
 
 @media(max-width:800px){
   h2{font-size:27px}
   .stage article{left:20px;width:calc(100% - 40px);text-align:center;bottom:8svh}
   .proto h1{font-size:32px;margin-right:-.42em}.xb{justify-content:center;gap:4px}.xb button{padding:0 11px;height:44px}#x-b button:first-child{margin-left:0}
-  .film{height:1100svh}
-  .ako .w{grid-template-columns:minmax(0,1fr);gap:26px;text-align:center}
-  .erg button{height:42px;padding:0 10px}#sx{height:auto;aspect-ratio:1.12}
+  .film{height:1850svh}
+  .erg{justify-content:center;margin-left:0}.erg button{padding:0 9px;height:40px;font-size:14px}.stage .dokimi{bottom:3svh}
   footer .w{justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
