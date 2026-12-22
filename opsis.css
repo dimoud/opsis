@@ -32,7 +32,7 @@ p{margin:0}a{color:inherit}
 
 /* δοκιμή, μέσα στην ίδια σκηνή */
 #sx{position:absolute;display:block;opacity:0;visibility:hidden;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;transition:opacity .25s}
-.pro{transition:opacity .4s}.film.dok .pro{opacity:0}.film.dok #sx{opacity:1;visibility:visible}#sx:focus-visible{outline:1px dashed #9FB3C8;outline-offset:-2px}
+.pro{transition:opacity .4s}.film.dok .pro{opacity:0}.film.dok #sx{opacity:1;visibility:visible}#sx:focus{outline:none}#sx:focus-visible{outline:1px dashed #9FB3C8;outline-offset:-2px}
 .stage .dokimi{width:min(680px,100% - 40px);bottom:5svh}.dokimi .min{min-height:24px}
 .erg{display:flex;flex-wrap:wrap;gap:0 4px;margin:8px 0 0 -11px}
 .erg button{height:42px;padding:0 11px;border:0;background:none;color:var(--mut);font:500 14.5px/1 Commissioner,sans-serif;cursor:pointer;border-bottom:2px solid transparent}

@@ -33,7 +33,7 @@ function megethos() {
 
 /* Κάμερα: [t, κέντρο x, κέντρο y, ορατό πλάτος, ορατό ύψος] σε mm οχήματος. */
 const KAM = () => kin ? [
-  [0, 2650, -3000, 5600, 4600], [.75, 2900, -3000, 5800, 4700], [1.15, 5050, -4700, 10900, 4700], [1.95, 5050, -4700, 10900, 4700],
+  [0, 2650, -3000, 5600, 4600], [.5, 2900, -3000, 5800, 4700], [.95, 5050, -4700, 10900, 4700], [1.95, 5050, -4700, 10900, 4700],
   [2.12, 5900, -2500, 7600, 4200], [2.92, 5900, -2500, 7600, 4200], [3.15, 5050, -4700, 10900, 4700], [3.8, 5050, -4700, 10900, 4700],
   [4.08, 4800, -4100, 11600, 4700], [4.94, 4800, -4100, 11600, 4700], [5.12, 6500, -3300, 6000, 4600], [6.94, 6500, -3300, 6000, 4600],
   [7.08, 4900, -4000, 10700, 5600], [7.9, 4900, -4000, 10700, 5600], [8.2, 3935, -2700, 6600, 4400], [8.85, 3935, -2700, 6600, 4400],
@@ -50,10 +50,10 @@ function kamera(t) {
 }
 
 /* Οι στάσεις πλησιάζουν ή απομακρύνουν την κάμερα και την αφήνουν όπως τη βρήκαν. */
-const KN = { kentro: [6500, -620, 3300, 2700], metrisi: [6270, -1450, 7800, 3800], ylika: [6000, -2200, 8000, 4100] };
+const KN = { kentro: [6500, -760, 3500, 3500], metrisi: [6270, -1450, 7800, 3800], ylika: [6000, -2200, 8000, 4100] };
 function kameraN(t) {
   const a = kamera(t), b = KN[N]; if (!b) return a; const e = R(nu, 0, .2) * (1 - R(nu, .84, 1)), sb = Math.min(U / b[2], HS / b[3]);
-  return { cx: lr(a.cx, b[0], e), cy: lr(a.cy, b[1] - (kin ? 500 : 0), e), s: a.s * Math.pow(sb / a.s, e) };
+  return { cx: lr(a.cx, b[0], e), cy: lr(a.cy, b[1] - (kin ? (N === 'kentro' ? 900 : 500) : 0), e), s: a.s * Math.pow(sb / a.s, e) };
 }
 const lam = () => { c.setTransform(r, 0, 0, r, 0, 0); };
 function grammes(om_, s, xr, pax = 1) { c.strokeStyle = xr; c.lineJoin = c.lineCap = 'round'; for (const [w, p] of om_) { if (kin && w < .6 && s < .045) continue; c.lineWidth = w * pax / s; c.stroke(p); } }
@@ -119,7 +119,7 @@ const YL = ['γραμμές', 'σταυρωτές', 'μέταλλο', 'σκυρ�
 function motivo(m, l, p, w, h) {
   const d = [], X = 'rgba(242,166,90,.65)', dg = (b, k) => { for (let q = l - h; q < l + w; q += b) for (const o of k) d.push(q + o, p + h, q + h + o, p); };
   if (m === 0) dg(9, [0]); if (m === 1) { dg(11, [0]); for (let q = l; q < l + w + h; q += 11) d.push(q, p + h, q - h, p); } if (m === 2) dg(16, [0, 4]);
-  if (m === 4) for (let q = l, i = 0; q < l + w; q += 34, i++) for (let y = p + 12 + (i % 2) * 17; y < p + h; y += 34) for (let k = 0; k < 4; k++) d.push(q + k * 6, y + 9, q + k * 6 + 9, y);
+  if (m === 4) { const b = Math.min(34, Math.max(h / 1.7, 18)), f = b / 34; for (let q = l, i = 0; q < l + w; q += b, i++) for (let y = p + (5 + (i % 2) * 17) * f; y < p + h; y += b) for (let k = 0; k < 4; k++) d.push(q + k * 6 * f, y + 9 * f, q + (k * 6 + 9) * f, y); }
   if (d.length) gr(d, X, 1);
   if (m === 3 || m === 5) { const n = m === 5 ? 420 : 150; c.fillStyle = X; c.strokeStyle = X; c.lineWidth = 1; for (let i = 0; i < n; i++) { const x = l + TYX[i] * w, y = p + TYX[i + 450] * h; if (m === 3 && i % 6 === 0) { const e = 4 + TYX[i + 200] * 4; c.beginPath(); c.moveTo(x, y - e); c.lineTo(x + e, y + e * .7); c.lineTo(x - e, y + e * .5); c.closePath(); c.stroke(); } else c.fillRect(x, y, 1.4, 1.4); } }
 }
@@ -144,8 +144,8 @@ function prosthetes(t, X, Y, s, eik) {
   if (N === 'kentro') {                          // κέντρο από τρία σημεία
     const G = [-2.5, -.6, 1.15], cx = xx(6500), cy = yy(-505), Q = 505 * s, u = R(nu, .52, .7), k = R(nu, .68, .76); c.save(); c.globalAlpha = mesa;
     if (u > 0) { c.strokeStyle = POR; c.lineWidth = 2.4; c.beginPath(); c.arc(cx, cy, Q, G[0], G[0] + u * 2 * Math.PI); c.stroke(); }
-    G.forEach((g, i) => { const a = R(nu, .2 + i * .1, .25 + i * .1), px = cx + Q * Math.cos(g), py = cy + Q * Math.sin(g); if (a <= 0) return; c.globalAlpha = mesa * a; c.fillStyle = '#fff'; c.strokeStyle = POR; c.lineWidth = 2.4; c.beginPath(); c.arc(px, py, 6, 0, 7); c.fill(); c.stroke(); kei(String(i + 1), px + 19 * Math.cos(g), py + 19 * Math.sin(g) + 5, 15, POR); if (k > 0) { c.globalAlpha = mesa * k * .6; c.setLineDash([4, 5]); gr([px, py, cx, cy], POR, 1.2); c.setLineDash([]); } });
-    if (k > 0) { c.globalAlpha = mesa * k; gr([cx - 15, cy, cx + 15, cy, cx, cy - 15, cx, cy + 15], '#fff', 2); simata('κέντρο', cx + 46, cy - 24, POR, 1, 13, '#1C1206'); } c.restore();
+    G.forEach((g, i) => { const a = R(nu, .2 + i * .1, .25 + i * .1), px = cx + Q * Math.cos(g), py = cy + Q * Math.sin(g); if (a <= 0) return; c.globalAlpha = mesa * a; c.fillStyle = '#fff'; c.strokeStyle = POR; c.lineWidth = 2.4; c.beginPath(); c.arc(px, py, 6, 0, 7); c.fill(); c.stroke(); { const nx = px + 23 * Math.cos(g), ny = py + 23 * Math.sin(g); c.fillStyle = '#04182E'; c.beginPath(); c.arc(nx, ny, 10, 0, 7); c.fill(); kei(String(i + 1), nx, ny + 5, 15, POR); } if (k > 0) { c.globalAlpha = mesa * k * .6; c.setLineDash([4, 5]); gr([px, py, cx, cy], POR, 1.2); c.setLineDash([]); } });
+    if (k > 0) { c.globalAlpha = mesa * k; gr([cx - 15, cy, cx + 15, cy, cx, cy - 15, cx, cy + 15], '#fff', 2); simata('κέντρο', cx - Q - 48, cy + 14, POR, 1, 13, '#1C1206'); } c.restore();
   }
   if (N === 'metrisi') {                         // απόσταση και εμβαδόν στην καρότσα
     const A = [3240, -2110], D = [9300, -2110], E = [9300, -1290], F = [3240, -1290], u = R(nu, .2, .42), v = R(nu, .46, .56), w = R(nu, .58, .72), M = '#7FC0FF'; c.save(); c.globalAlpha = mesa;
