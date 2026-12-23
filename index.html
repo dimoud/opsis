@@ -18,10 +18,18 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/advent-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="opsis.css?v=b36e6506">
+<link rel="stylesheet" href="opsis.css?v=2784db89">
 <link rel="stylesheet" href="expertease-credit.css?v=04133e34">
+<link rel="preload" href="img/intro-el.webp" as="image" media="(min-width:801px)">
+<link rel="preload" href="img/intro-el-k.webp" as="image" media="(max-width:800px)">
+<script>{let p=null;try{p=sessionStorage.getItem('opsis-p')}catch(e){/* ιδιωτική περιήγηση */}if(p===null&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('me-intro')}</script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><div class="in-k">
+  <div class="in-s"><picture><source media="(max-width:800px)" srcset="img/intro-el-k.webp" width="1014" height="797"><img src="img/intro-el.webp" width="1550" height="797" alt=""></picture><i class="in-p"></i></div>
+  <div class="in-y"><b>ΟΨΙΣ</b><p><span class="in-t">ΣΧΕΔΙΑΣΤΗΡΙΟ ΟΧΗΜΑΤΩΝ</span><span class="in-e">ΕΚΔΟΣΗ 19</span><span class="in-m"><span lang="grc">«ὄψις τῶν ἀδήλων τὰ φαινόμενα»</span> Αναξαγόρας</span></p><i class="in-g"></i></div>
+</div></div>
+<script src="intro.js?v=94e642a5"></script>
 <a class="skip" id="t-skip" href="#dokimi">Μετάβαση στη δοκιμή</a>
 
 <header class="top"><a class="sima" href="#arxi">ΟΨΙΣ</a><nav aria-label="Πλοήγηση"><a href="#dokimi" id="t-dok">Δοκιμή</a><a href="en/" id="t-gl" lang="en" hreflang="en" aria-label="English version">EN</a></nav></header>
@@ -68,7 +76,7 @@
   <div class="xsig xsig--anoixto"><a class="xsig-a" href="https://expertease.eu/" target="_blank" rel="noopener"><span class="xsig-by">Σχεδίαση</span><span class="xsig-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="xsig-n">Expertease Designs</span></a><span class="xsig-copy">© 2026</span></div>
 </footer>
 <script src="geo.js?v=d9eff2e6"></script>
-<script src="film.js?v=6f5aa81f"></script>
+<script src="film.js?v=5341a4df"></script>
 <script src="opsis.js?v=884d88e3"></script>
 </body>
 </html>
