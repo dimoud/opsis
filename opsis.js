@@ -178,21 +178,19 @@ function plagia(g, p, bouma = true) {
   });
   zog();
 
-  /* Μία επίδειξη όταν φανεί: επιλογή βραχίονα, απόσπαση, επιστροφή, διάσταση μεταξονίου. Σταματά με το πρώτο άγγιγμα. */
+  /* Μία επίδειξη όταν φανεί: δύο διαστάσεις ανάμεσα στους άξονες, μετά το εργαλείο μένει στον επισκέπτη. Σταματά με το πρώτο άγγιγμα. */
   addEventListener('dokimi', async () => {
-    if (hrema || ist.length || ep.size || erg !== 'epi') return;
+    if (ist.length || ep.size || erg !== 'epi') return; if (hrema) return orise('dia');
     const s = sen = {}, per = ms => kinisi(ms, () => {}, s);
     const cur = el('path', { d: 'M0 0V420L105 330L175 490L250 455L180 300H310z', fill: '#10243C', stroke: '#fff', 'stroke-width': 26 }, pl);
     const pou = (x, y) => cur.setAttribute('transform', `translate(${x} ${y})`), kin = (a, b, ms, f) => kinisi(ms, t => { const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; pou(x, y); if (f) f(x - a[0], y - a[1]); }, s);
-    const A = [5700, -5130], B = [6600, -5700]; pou(8600, -1500);
-    await kin([8600, -1500], A, 900); if (s.stop) return;
-    ep = omada(PLAGIA.length); zog(); pes(L(`Αρθρωτός βραχίονας: ${gram(ep.size)}.`, `Articulated boom: ${gram(ep.size)}.`)); await per(500); if (s.stop) return;
-    const met = (dx, dy) => { for (const j of ep) { G[j].dx = dx; G[j].dy = dy; } zog(); };
-    await kin(A, B, 900, met); if (s.stop) return; pes(L('Μετακίνηση ως ανεξάρτητο τμήμα.', 'Moved as an independent part.')); await per(700); if (s.stop) return;
-    await kinisi(700, t => { pou(B[0] + (A[0] - B[0]) * t, B[1] + (A[1] - B[1]) * t); met(900 * (1 - t), -570 * (1 - t)); }, s); if (s.stop) return;
-    met(0, 0); ep.clear(); zog();
-    await kin(A, [AX[0], -505], 900); if (s.stop) return; await kin([AX[0], -505], [AX[1], -505], 900); if (s.stop) return;
-    dia = [{ a: [AX[0], -505], b: [AX[1], -505] }]; zogD(); sen = null; pl.textContent = ''; pes(L('Απόσταση 1ου και 2ου άξονα: 5130 mm.', 'Axle 1 to axle 2: 5130 mm.'));
+    const T = [AX[0], -505], V = [AX[1], -505]; pou(8600, -1500);
+   
+    sen = null; orise('dia'); sen = s; pl.append(cur);
+    await kin([8600, -1500], T, 800); if (s.stop) return; pes(L('Δεύτερο σημείο: άκρο γραμμής ή κέντρο τροχού.', 'Second point: line endpoint or wheel centre.')); await per(250); if (s.stop) return;
+    await kin(T, V, 900); if (s.stop) return; dia = [{ a: T, b: V }]; zogD(); pes(L('Απόσταση 1ου και 2ου άξονα: 5130 mm.', 'Axle 1 to axle 2: 5130 mm.')); await per(500); if (s.stop) return;
+    await kin(V, [AX[2], -505], 600); if (s.stop) return; dia.push({ a: V, b: [AX[2], -505] }); zogD();
+    sen = null; pl.textContent = ''; pes(L('Πρώτο σημείο: άκρο γραμμής ή κέντρο τροχού.', 'Your turn. First point: line endpoint or wheel centre.'));
   }, { once: true });
 }
 

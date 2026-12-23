@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ΟΨΙΣ, πρόγραμμα τεχνικής σχεδίασης οχημάτων</title>
-<meta name="description" content="Επίδειξη του ΟΨΙΣ: εισαγωγή εικόνας, DWG και DXF, επεξεργασία γραμμών, διαστασιολόγηση, φύλλα Α4 έως Α0 και εξαγωγή σε PDF, DXF και DWG.">
+<meta name="description" content="Επίδειξη του ΟΨΙΣ: διαστασιολόγηση οχημάτων πάνω σε φωτογραφίες, DWG ή DXF, πινακάκι, φύλλα Α4 έως Α0 και εξαγωγή σε PDF, DXF και DWG.">
 <meta name="robots" content="noindex" data-skopimo="επίδειξη, ανοίγει μόνο με σύνδεσμο">
 <link rel="canonical" href="https://expertease.eu/opsis/">
 <link rel="alternate" hreflang="el" href="https://expertease.eu/opsis/">
 <link rel="alternate" hreflang="en" href="https://expertease.eu/opsis/en/">
 <link rel="alternate" hreflang="x-default" href="https://expertease.eu/opsis/">
 <meta property="og:title" content="ΟΨΙΣ, πρόγραμμα τεχνικής σχεδίασης οχημάτων">
-<meta property="og:description" content="Τεχνική σχεδίαση οχημάτων, με εργαλεία και λογική χειρισμού AutoCAD.">
+<meta property="og:description" content="Διαστασιολόγηση και σχεδίαση οχημάτων σε φύλλα υπό κλίμακα, με λογική χειρισμού AutoCAD.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
 <meta property="og:image" content="https://expertease.eu/opsis/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/advent-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="opsis.css?v=2784db89">
+<link rel="stylesheet" href="opsis.css?v=dcfb90ff">
 <link rel="stylesheet" href="expertease-credit.css?v=04133e34">
 <link rel="preload" href="img/intro-el.webp" as="image" media="(min-width:801px)">
 <link rel="preload" href="img/intro-el-k.webp" as="image" media="(max-width:800px)">
@@ -39,11 +39,19 @@
   <div class="stage">
     <canvas id="cv" role="img" aria-label="Σχέδιο γερανοφόρου οχήματος που μεταβάλλεται με την κύλιση: εισαγωγή, επεξεργασία γραμμών, διαστασιολόγηση, τοποθέτηση σε φύλλο"></canvas>
     <svg id="sx" viewBox="-500 -7500 10600 8900" tabindex="0" role="img" aria-label="Σχέδιο γερανοφόρου οχήματος. Επιλογή γραμμής με κλικ, διαγραφή με Delete, μετακίνηση με σύρσιμο."></svg>
-    <article class="proto"><h1>ΟΨΙΣ</h1><p>Τεχνική σχεδίαση οχημάτων, με εργαλεία και λογική χειρισμού AutoCAD.</p></article>
+    <article class="proto"><h1>ΟΨΙΣ</h1><p>Διαστασιολόγηση και σχεδίαση οχημάτων σε φύλλα υπό κλίμακα, με λογική χειρισμού AutoCAD.</p></article>
     <article><h2>Εισαγωγή φωτογραφιών</h2><p>Πλάγια, εμπρόσθια και οπίσθια όψη του οχήματος από χωριστά αρχεία, σε διαφορετικά μεγέθη.</p></article>
     <article><h2>Καθαρισμός εικόνας<kbd>E</kbd></h2><p>Αφαίρεση του φόντου με πινέλο ή ορθογώνιο και αυτόματη περικοπή των λευκών περιθωρίων.</p></article>
     <article><h2>Βαθμονόμηση από μετρήσεις<kbd>B</kbd></h2><p>Μία γνωστή διάσταση ανά εικόνα, εδώ ολικό μήκος και πλάτος, για κοινή κλίμακα σε όλες τις όψεις.</p></article>
     <article><h2>Σύνθεση σχεδίου</h2><p>Διάταξη των όψεων σε φύλλο Α3, με διαστάσεις και πινακάκι, σε τυποποιημένη κλίμακα 1:40.</p></article>
+    <article><h2>Τοποθέτηση διαστάσεων<kbd>D</kbd></h2><p>Επιλογή δύο σημείων με έλξη και θέσης της γραμμής. Τιμή απευθείας από την κλίμακα του σχεδίου.</p></article>
+    <article><h2>Αυτόματη διαστασιολόγηση</h2><p>Εντοπισμός τροχών και άκρων στην πλάγια όψη: πρόβολοι, αποστάσεις αξόνων, ολικό μήκος και ύψος.</p></article>
+    <article><h2>Μετακίνηση και τακτοποίηση</h2><p>Μεταφορά γραμμής ή αριθμού με σύρσιμο. Στοίχιση όλων των διαστάσεων σε σειρές, χωρίς επικαλύψεις.</p></article>
+    <article><h2>Λίστα μετρήσεων</h2><p>Κοινή για όλα τα φύλλα, με κωδικό ανά διάσταση. Καταχώριση τιμής ή αριθμητικής πράξης, άμεση ενημέρωση του σχεδίου.</p></article>
+    <article><h2>Έλεγχος αποκλίσεων</h2><p>Σήμανση τιμής που διαφέρει από το σχέδιο, εδώ 5540 έναντι 5130 mm, και επιλογή της ισχύουσας.</p></article>
+    <article><h2>Μονάδες mm, cm και m</h2><p>Αλλαγή μόνο στην αναγραφή των διαστάσεων, με φύλαξη όλων των τιμών σε mm.</p></article>
+    <article><h2>Πινακάκι</h2><p>Συμπλήρωση των κελιών απευθείας στο φύλλο, αυτόματη αναγραφή κλίμακας και ίδια στοιχεία σε κάθε νέο φύλλο.</p></article>
+    <article><h2>Επεξεργασία φύλλου</h2><p>Μετακίνηση και αλλαγή μεγέθους κάθε όψης με σύρσιμο, μαζί με τις διαστάσεις, τις σημειώσεις και τα σχήματά της.</p></article>
     <article><h2>Εισαγωγή DWG και DXF</h2><p>Διανυσματικές γραμμές ανά στρώση, βαθμονομημένες από τις μονάδες του αρχείου. Χωρίς ανάγκη εγκατεστημένου AutoCAD.</p></article>
     <article><h2>Έλξη σε χαρακτηριστικά σημεία</h2><p>Άκρα, μέσα, τομές, κέντρα κύκλων και τεταρτημόρια, με τις συντεταγμένες του αρχικού αρχείου.</p></article>
     <article><h2>Κέντρο κύκλου από τρία σημεία<kbd>C</kbd></h2><p>Προσδιορισμός του κέντρου τροχού από τρία σημεία της περιφέρειας, για χρήση σε διαστάσεις και σχήματα.</p></article>
@@ -53,9 +61,6 @@
     <article><h2>Σχεδίαση γεωμετρικών στοιχείων<kbd>L</kbd></h2><p>Ευθύγραμμα τμήματα, κύκλοι, πολύγωνα και καμπύλες, με διαγράμμιση, άξονες και σημειώσεις.</p></article>
     <article><h2>Διαγράμμιση υλικών</h2><p>Μέταλλο, σκυρόδεμα, χώμα, άμμος και γραμμικά μοτίβα, με ρύθμιση βήματος, γωνίας και πάχους.</p></article>
     <article><h2>Παραμετρική διάσταση<kbd>D</kbd></h2><p>Προσαρμογή της γεωμετρίας στην τιμή της διάστασης. Στο παράδειγμα, μήκος φορτίου από 3,20 m σε 3,90 m.</p></article>
-    <article><h2>Αυτόματη διαστασιολόγηση</h2><p>Εντοπισμός τροχών και άκρων στην πλάγια όψη: πρόβολοι, αποστάσεις αξόνων, ολικό μήκος.</p></article>
-    <article><h2>Μονάδες mm, cm και m</h2><p>Αλλαγή μόνο στην αναγραφή των διαστάσεων, με φύλαξη όλων των τιμών σε mm.</p></article>
-    <article><h2>Έλεγχος αποκλίσεων</h2><p>Καταχωρισμένη τιμή 5540 mm έναντι 5130 mm στο σχέδιο. Σήμανση της διαφοράς και επιλογή της ισχύουσας τιμής.</p></article>
     <article><h2>Λεπτομέρεια σε μεγέθυνση<kbd>M</kbd></h2><p>Κυκλική περιοχή της όψης, εδώ ο εμπρόσθιος τροχός, με γράμμα αναφοράς και αυτοτελή κλίμακα.</p></article>
     <article><h2>Κατοπτρισμός</h2><p>Δημιουργία πλήρους οπίσθιας όψης από το ένα ήμισυ, ως προς τον άξονα συμμετρίας.</p></article>
     <article class="xartia"><h2><span id="x-m">Α4</span> <span id="x-k">1:60</span></h2><p>Αυτόματος υπολογισμός της μέγιστης τυποποιημένης κλίμακας για κάθε μέγεθος και διάταξη χαρτιού.</p>
@@ -63,8 +68,8 @@
     <article><h2>Πίνακες από Excel</h2><p>Επικόλληση κελιών απευθείας στο φύλλο, με επεξεργασία κειμένων, γραμμών και στηλών.</p></article>
     <article><h2>Εξαγωγή σε PDF, DXF και DWG</h2><p>Φύλλα έτοιμα προς εκτύπωση και αρχείο AutoCAD με χώρο μοντέλου 1:1 και κανονικές διαστάσεις.</p></article>
     <article><h2>Περιβάλλον εργασίας</h2><p>Λίστα μετρήσεων, φύλλο σχεδίασης και ιδιότητες σε ένα παράθυρο. Αντίγραφο ανάκτησης ανά λεπτό.</p></article>
-    <article class="dokimi" id="dokimi"><h2>Δοκιμή σχεδίασης</h2><p class="min" id="min" role="status">Επιλογή με κλικ σε γραμμή ή με πλαίσιο.</p>
-      <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής"><button id="t-epi" aria-pressed="true">Επιλογή</button><button id="t-dia" aria-pressed="false">Διάσταση</button><button id="t-met" aria-pressed="false">Μέτρηση</button><button id="t-del">Διαγραφή</button><button id="t-undo">Αναίρεση</button><button id="t-kan" aria-pressed="false">Πλέγμα</button><button id="t-arxi">Επαναφορά</button></div></article>
+    <article class="dokimi" id="dokimi"><h2>Δοκιμή διαστασιολόγησης</h2><p class="min" id="min" role="status">Επιλογή με κλικ σε γραμμή ή με πλαίσιο.</p>
+      <div class="erg" role="toolbar" aria-label="Εργαλεία δοκιμής"><button id="t-dia" aria-pressed="false">Διάσταση</button><button id="t-met" aria-pressed="false">Μέτρηση</button><button id="t-epi" aria-pressed="true">Επιλογή</button><button id="t-del">Διαγραφή</button><button id="t-undo">Αναίρεση</button><button id="t-kan" aria-pressed="false">Πλέγμα</button><button id="t-arxi">Επαναφορά</button></div></article>
     <i class="kyl" aria-hidden="true"></i>
     <i class="pro" id="pro" aria-hidden="true"></i>
   </div>
@@ -76,7 +81,7 @@
   <div class="xsig xsig--anoixto"><a class="xsig-a" href="https://expertease.eu/" target="_blank" rel="noopener"><span class="xsig-by">Σχεδίαση</span><span class="xsig-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="xsig-n">Expertease Designs</span></a><span class="xsig-copy">© 2026</span></div>
 </footer>
 <script src="geo.js?v=d9eff2e6"></script>
-<script src="film.js?v=5341a4df"></script>
-<script src="opsis.js?v=884d88e3"></script>
+<script src="film.js?v=fa263175"></script>
+<script src="opsis.js?v=0dc540b3"></script>
 </body>
 </html>
