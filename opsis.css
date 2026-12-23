@@ -13,16 +13,17 @@ p{margin:0}a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 max(20px,(100vw - 1040px)/2);color:#fff;transition:color .5s;pointer-events:none}
 .top a{text-decoration:none;font-size:14px;padding:12px 0;pointer-events:auto;transition:opacity .4s}.top .sima{font:500 20px/1 Advent,sans-serif;letter-spacing:.08em}
-.fos .top{color:var(--ink)}.kato .top a,.proti .top .sima{opacity:0;pointer-events:none}
+.top nav{display:flex;gap:22px}.fos .top{color:var(--ink)}.kato .top a,.proti .top .sima{opacity:0;pointer-events:none}
 
-.film{height:2750svh;color:#fff}
+.film{height:3220svh;color:#fff}
 .stage{position:sticky;top:0;height:100svh;overflow:clip;background:#001932}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage article{position:absolute;left:max(20px,(100vw - 1040px)/2);bottom:9svh;width:min(440px,100% - 40px);opacity:0;visibility:hidden;will-change:transform,opacity}
 .stage article p{color:#BCD2E8;margin-top:8px;text-wrap:pretty;transition:color .4s}.stage h2,.stage h1{transition:color .4s}
 .stage .proto{opacity:1;visibility:visible}
 .proto h1{font:700 40px/1 Commissioner,sans-serif;letter-spacing:.42em}
-.kyl{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-size:14px;color:var(--por)}.kyl::after{content:"";width:7px;height:7px;border:solid;border-width:0 1.5px 1.5px 0;rotate:45deg;animation:kyl 2.4s ease-in-out infinite}@keyframes kyl{50%{translate:0 5px}}.film.pai .kyl::after{animation-play-state:paused}
+.kyl{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));width:46px;height:20px;margin-left:-23px;opacity:0;transition:opacity .5s;pointer-events:none}.kyl::before{content:"";position:absolute;left:6px;top:-14px;width:34px;height:34px;border:solid #A9CBEC;border-width:0 2px 2px 0;transform:scaleY(.5) rotate(45deg);animation:kyl 3s ease-in-out infinite}@keyframes kyl{0%,100%{translate:0 -3px;opacity:.6}50%{translate:0 5px;opacity:1}}
+.arxi .kyl{opacity:1}html:not(.arxi) .kyl::before{animation-play-state:paused}
 .fos .stage :is(h2,p){color:var(--ink)}
 .pro{position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--por);transform-origin:0 0;transform:scaleX(0)}
 .xartia h2{font-variant-numeric:tabular-nums}.xartia #x-k{color:var(--por);margin-left:.35em}
@@ -41,15 +42,13 @@ kbd{display:inline-block;margin-left:12px;padding:0 7px;min-width:25px;height:25
 svg text{font-family:Commissioner,sans-serif}
 .gr{fill:none;stroke:var(--ink);stroke-linejoin:round;stroke-linecap:round}.gr .ep{stroke:#E8590C}.gr .pa{stroke:var(--mple)}
 
-footer{background:#E9EFF5;color:var(--mut);padding:26px 0 28px;font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:end}.moto{color:var(--ink);font-size:16px}
+footer{--xsig-color:var(--ink);background:#E9EFF5;color:var(--mut);padding:22px 0 12px;text-align:center}.moto{color:var(--ink);font-size:16px;margin-bottom:4px}
 
 @media(max-width:800px){
   h2{font-size:27px}
   .stage article{left:20px;width:calc(100% - 40px);text-align:center;bottom:8svh}
   .proto h1{font-size:32px;margin-right:-.42em}.xb{justify-content:center;gap:4px}.xb button{padding:0 11px;height:44px}#x-b button:first-child{margin-left:0}
-  .film{height:2450svh}
+  .film{height:2870svh}
   .erg{justify-content:center;margin-left:0}.erg button{padding:0 9px;height:40px;font-size:14px}.stage .dokimi{bottom:3svh}
-  footer .w{justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

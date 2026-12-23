@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPSIS, technical drawing software for vehicles</title>
+<meta name="description" content="OPSIS demo: import images, DWG and DXF, edit lines, dimension vehicles, lay out A4 to A0 sheets and export to PDF, DXF and DWG.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://expertease.eu/opsis/en/">
+<link rel="alternate" hreflang="el" href="https://expertease.eu/opsis/">
+<link rel="alternate" hreflang="en" href="https://expertease.eu/opsis/en/">
+<link rel="alternate" hreflang="x-default" href="https://expertease.eu/opsis/">
+<meta property="og:title" content="OPSIS, technical drawing software for vehicles">
+<meta property="og:description" content="Technical drawing for vehicles, with tools that work the way AutoCAD does.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://expertease.eu/opsis/img/og.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/advent-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../opsis.css?v=b36e6506">
+<link rel="stylesheet" href="../expertease-credit.css?v=04133e34">
+</head>
+<body>
+<a class="skip" id="t-skip" href="#dokimi">Skip to the demo</a>
+
+<header class="top"><a class="sima" href="#arxi">OPSIS</a><nav aria-label="Navigation"><a href="#dokimi" id="t-dok">Try it</a><a href="../" id="t-gl" lang="el" hreflang="el" aria-label="Ελληνική έκδοση">ΕΛ</a></nav></header>
+
+<main>
+<section class="film" id="arxi">
+  <div class="stage">
+    <canvas id="cv" role="img" aria-label="Drawing of a crane truck that changes as you scroll: import, line editing, dimensioning, sheet layout"></canvas>
+    <svg id="sx" viewBox="-500 -7500 10600 8900" tabindex="0" role="img" aria-label="Crane truck drawing. Click a line to select it, press Delete to remove it, drag to move it."></svg>
+    <article class="proto"><h1>OPSIS</h1><p>Technical drawing for vehicles, with tools that work the way AutoCAD does.</p></article>
+    <article><h2>Import photographs</h2><p>Side, front and rear views of the vehicle, from separate files and at different sizes.</p></article>
+    <article><h2>Clean up the image<kbd>E</kbd></h2><p>Brush or box out the background. White margins are cropped automatically.</p></article>
+    <article><h2>Calibrate from measurements<kbd>B</kbd></h2><p>One known dimension per image, here overall length and width, brings every view to a common scale.</p></article>
+    <article><h2>Compose the drawing</h2><p>Views are laid out on an A3 sheet with dimensions and a title block, at a standard scale of 1:40.</p></article>
+    <article><h2>Import DWG and DXF</h2><p>Lines stay vector, layer by layer, and scale is read from the file units. AutoCAD does not need to be installed.</p></article>
+    <article><h2>Snap to geometry</h2><p>Endpoints, midpoints, intersections, centres and quadrants, at the coordinates of the original file.</p></article>
+    <article><h2>Centre from three points<kbd>C</kbd></h2><p>Pick three points on a wheel and get its centre, ready for a dimension or a shape.</p></article>
+    <article><h2>Measure distance and area<kbd>I</kbd></h2><p>Length, ΔX, ΔY, angle and area at view scale. Shown on screen only, never printed.</p></article>
+    <article><h2>Move the articulated boom<kbd>G</kbd></h2><p>Detach selected lines as an independent part, at the same scale and with their dimensions.</p></article>
+    <article><h2>Trim and extend<kbd>X</kbd></h2><p>Trim back to the nearest intersection, or hold Shift to extend to the next element.</p></article>
+    <article><h2>Draw on the vehicle<kbd>L</kbd></h2><p>Lines, circles, polygons and curves, with hatching, centrelines and leader notes.</p></article>
+    <article><h2>Hatch by material</h2><p>Metal, concrete, earth, sand and line patterns, with adjustable spacing, angle and weight.</p></article>
+    <article><h2>Driving dimensions<kbd>D</kbd></h2><p>Change the value and the geometry follows. Here the load grows from 3.20 m to 3.90 m.</p></article>
+    <article><h2>Automatic dimensioning</h2><p>Detects wheels and extremities in the side view, then adds overhangs, axle spacings and overall length.</p></article>
+    <article><h2>Work in mm, cm or m</h2><p>Only the notation changes. Every value is stored in mm.</p></article>
+    <article><h2>Catch discrepancies</h2><p>5540 mm was entered, but the drawing measures 5130 mm. The difference is flagged and you choose which value stands.</p></article>
+    <article><h2>Enlarge a detail<kbd>M</kbd></h2><p>Circle an area, here the front wheel, and place it alongside with a reference letter and its own scale.</p></article>
+    <article><h2>Mirror a half view</h2><p>Draw one half of the rear view and mirror it about the axis of symmetry.</p></article>
+    <article class="xartia"><h2><span id="x-m">A4</span> <span id="x-k">1:60</span></h2><p>The largest standard scale that fits is worked out for every paper size and orientation.</p>
+      <div class="xb"><div id="x-b" role="group" aria-label="Paper size"></div><button id="x-o" aria-pressed="false">Portrait</button></div></article>
+    <article><h2>Paste tables from Excel</h2><p>Cells go straight onto the sheet, where text, rows and columns stay editable.</p></article>
+    <article><h2>Export to PDF, DXF and DWG</h2><p>Print-ready sheets, plus an AutoCAD file with 1:1 model space and native dimensions.</p></article>
+    <article><h2>The workspace</h2><p>Measurement list, drawing sheet and properties in one window. A recovery copy is kept every minute.</p></article>
+    <article class="dokimi" id="dokimi"><h2>Try it yourself</h2><p class="min" id="min" role="status">Click a line or drag a selection box.</p>
+      <div class="erg" role="toolbar" aria-label="Demo tools"><button id="t-epi" aria-pressed="true">Select</button><button id="t-dia" aria-pressed="false">Dimension</button><button id="t-met" aria-pressed="false">Measure</button><button id="t-del">Delete</button><button id="t-undo">Undo</button><button id="t-kan" aria-pressed="false">Grid</button><button id="t-arxi">Reset</button></div></article>
+    <i class="kyl" aria-hidden="true"></i>
+    <i class="pro" id="pro" aria-hidden="true"></i>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="moto"><span lang="grc">ὄψις τῶν ἀδήλων τὰ φαινόμενα</span>, Anaxagoras</p>
+  <div class="xsig xsig--anoixto"><a class="xsig-a" href="https://expertease.eu/" target="_blank" rel="noopener"><span class="xsig-by">Design by</span><span class="xsig-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="xsig-n">Expertease Designs</span></a><span class="xsig-copy">© 2026</span></div>
+</footer>
+<script src="../geo.js?v=d9eff2e6"></script>
+<script src="../film.js?v=70d68053"></script>
+<script src="../opsis.js?v=884d88e3"></script>
+</body>
+</html>
