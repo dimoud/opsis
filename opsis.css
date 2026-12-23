@@ -18,12 +18,14 @@ p{margin:0}a{color:inherit}
 .film{height:3700svh;color:#fff}
 .stage{position:sticky;top:0;height:100svh;overflow:clip;background:#001932}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage article{position:absolute;left:max(20px,(100vw - 1040px)/2);bottom:9svh;width:min(440px,100% - 40px);opacity:0;visibility:hidden;will-change:transform,opacity}
+.stage article{position:absolute;left:max(20px,(100vw - 1040px)/2);bottom:max(9svh,46px);width:min(440px,100% - 40px);opacity:0;visibility:hidden;will-change:transform,opacity}
 .stage article p{color:#BCD2E8;margin-top:8px;text-wrap:pretty;transition:color .4s}.stage h2,.stage h1{transition:color .4s}
 .stage .proto{opacity:1;visibility:visible}
 .proto h1{font:700 40px/1 Commissioner,sans-serif;letter-spacing:.42em}
-.kyl{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));width:46px;height:20px;margin-left:-23px;opacity:0;transition:opacity .5s;pointer-events:none}.kyl::before{content:"";position:absolute;left:6px;top:-14px;width:34px;height:34px;border:solid #A9CBEC;border-width:0 2px 2px 0;transform:scaleY(.5) rotate(45deg);animation:kyl 3s ease-in-out infinite}@keyframes kyl{0%,100%{translate:0 -3px;opacity:.6}50%{translate:0 5px;opacity:1}}
-.arxi .kyl{opacity:1}html:not(.arxi) .kyl::before{animation-play-state:paused}
+/* Βέλος κύλισης: στην αρχή αμέσως, αλλού όταν ο επισκέπτης μένει ακίνητος (κλάση akin). Πάτημα: επόμενο βήμα. */
+.kyl{position:absolute;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));width:56px;height:46px;margin-left:-28px;padding:0;border:0;background:none;color:#A9CBEC;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;-webkit-tap-highlight-color:transparent}
+.kyl::before{content:"";position:absolute;left:11px;top:-1px;width:34px;height:34px;border:solid currentColor;border-width:0 2px 2px 0;transform:scaleY(.5) rotate(45deg);animation:kyl 3s ease-in-out infinite}@keyframes kyl{0%,100%{translate:0 -3px;opacity:.6}50%{translate:0 5px;opacity:1}}
+:is(.arxi,.akin) .film:not(.dok) .kyl{opacity:1;visibility:visible;transition:opacity .7s}html:not(.arxi,.akin) .kyl::before{animation-play-state:paused}.fos .kyl{color:var(--mut)}
 .fos .stage :is(h2,p){color:var(--ink)}
 .pro{position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--por);transform-origin:0 0;transform:scaleX(0)}
 .xartia h2{font-variant-numeric:tabular-nums}.xartia #x-k{color:var(--por);margin-left:.35em}
@@ -46,11 +48,13 @@ footer{--xsig-color:var(--ink);background:#E9EFF5;color:var(--mut);padding:22px 
 
 @media(max-width:800px){
   h2{font-size:27px}
-  .stage article{left:20px;width:calc(100% - 40px);text-align:center;bottom:8svh}
+  .stage article{left:20px;width:calc(100% - 40px);text-align:center;bottom:max(8svh,46px)}
   .proto h1{font-size:32px;margin-right:-.42em}.xb{justify-content:center;gap:4px}.xb button{padding:0 11px;height:44px}#x-b button:first-child{margin-left:0}
   .film{height:3300svh}
   .erg{justify-content:center;margin-left:0}.erg button{padding:0 9px;height:40px;font-size:14px}.stage .dokimi{bottom:3svh}
 }
+/* κινητό σε οριζόντια θέση: τίτλος και κείμενο σε μία σειρά, κάτω από το σχέδιο */
+@media(max-height:480px) and (orientation:landscape){.stage article:not(.proto,.xartia,.dokimi){display:flex;align-items:baseline;gap:20px;width:calc(100% - 40px);text-align:left;bottom:44px}.stage article:not(.proto,.xartia,.dokimi) h2{font-size:21px;flex:none;max-width:45%}.stage article:not(.proto,.xartia,.dokimi) p{font-size:14px;line-height:1.4;margin:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Οθόνη έναρξης: ίδιες αναλογίες με του προγράμματος (1602 × 982). Κινείται μόνο transform. */
@@ -59,7 +63,7 @@ footer{--xsig-color:var(--ink);background:#E9EFF5;color:var(--mut);padding:22px 
 .in-s{position:relative;overflow:hidden;border-bottom:1px solid #DCE8F6}.in-s img{display:block;width:100%;height:auto}
 .in-p{position:absolute;inset:0 -8% 0 0;background:linear-gradient(90deg,rgba(2,27,58,0),rgba(2,27,58,.9) 5%);border-left:0}.in-p::before{content:"";position:absolute;inset:0 auto 0 0;width:9%;translate:-60% 0;border-right:2px solid #E6F3FF;background:linear-gradient(90deg,rgba(159,208,255,0),rgba(159,208,255,.28))}
 .in-y{position:relative;display:flex;align-items:center;gap:2.4em;padding:1.9em 3em 2.5em}.in-y b{font:700 4.6em/1 Commissioner,sans-serif;letter-spacing:.12em}
-.in-y p{display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1.6em;padding-left:2.4em;border-left:1px solid #7F95AE}.in-t,.in-e{font-size:1.55em;letter-spacing:.09em}.in-e{color:var(--por)}.in-m{flex-basis:100%;font-size:1.2em;color:#A9C6E6}
+.in-y p{display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1.6em;padding-left:2.4em;border-left:1px solid #7F95AE}.in-t{font-size:1.55em;letter-spacing:.09em}.in-m{flex-basis:100%;font-size:1.2em;color:#A9C6E6}
 .in-g{position:absolute;left:3em;right:3em;bottom:1.1em;height:.22em;background:linear-gradient(90deg,var(--por) 70%,rgba(242,166,90,0));transform:scaleX(0);transform-origin:0 0}
 .paizei .in-p{transform:translateX(100%);transition:transform 2.4s cubic-bezier(.42,0,.58,1)}.paizei .in-g{transform:none;transition:transform 2.4s cubic-bezier(.42,0,.58,1)}
-@media(max-width:800px){.in-k{--w:100vw;border-inline:0;font-size:min(3.6vw,2.1svh)}.in-s{max-height:62svh}.in-y{flex-direction:column;gap:1em;padding:1.6em 1em 2.2em;text-align:center}.in-y b{font-size:2.9em;letter-spacing:.3em;margin-right:-.3em}.in-y p{justify-content:center;padding:0;border:0;gap:.5em 1.2em}.in-t,.in-e{font-size:1em}.in-m{font-size:1em}.in-g{left:1.6em;right:1.6em;height:2px;background:var(--por)}}
+@media(max-width:800px){.in-k{--w:100vw;border-inline:0;font-size:min(3.6vw,2.1svh)}.in-s{max-height:62svh}.in-y{flex-direction:column;gap:1em;padding:1.6em 1em 2.2em;text-align:center}.in-y b{font-size:2.9em;letter-spacing:.3em;margin-right:-.3em}.in-y p{justify-content:center;padding:0;border:0;gap:.5em 1.2em}.in-t{font-size:1em}.in-m{font-size:1em}.in-g{left:1.6em;right:1.6em;height:2px;background:var(--por)}}

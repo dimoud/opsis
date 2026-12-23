@@ -441,6 +441,10 @@ function kare(n) {
 const zita = () => { if (!rid) rid = requestAnimationFrame(kare); };
 function kylisi() { const p = cl((scrollY - top0) / ypsos); root.classList.toggle('kato', scrollY > top0 + ypsos + H * .3); if (p === stox && cur >= 0) return; stox = p; if (cur < 0) cur = p; zita(); }
 function metra() { const b = film.getBoundingClientRect(); top0 = b.top + scrollY; megethos(); ypsos = Math.max(film.offsetHeight - H, 1); const l = ART[ART.length - 1], b0 = 54, b1 = l.offsetTop - 8, bw = Math.min(W - 16, 1080); SXB = { x: (W - bw) / 2, y: b0, w: bw, h: Math.max(b1 - b0, 120) }; Object.assign($('sx').style, { left: SXB.x + 'px', top: b0 + 'px', width: bw + 'px', height: SXB.h + 'px' }); stox = -1; kylisi(); zita(); }
+/* Ακίνητος επισκέπτης για 1,8 s: εμφανίζεται το βέλος. Με την πρώτη κύλιση σβήνει. */
+let akt = 0; const akin = () => { root.classList.remove('akin'); clearTimeout(akt); akt = setTimeout(() => root.classList.add('akin'), 1800); };
+$('kyl').onclick = () => { const i = Math.min(Math.floor(seT(stox)) + 1, MIKH.length - 1); scrollTo({ top: top0 + (i === MIKH.length - 1 ? 1 : apoT(i + .7)) * ypsos, behavior: hrema ? 'auto' : 'smooth' }); };
+addEventListener('scroll', akin, { passive: true }); akin();
 addEventListener('scroll', kylisi, { passive: true }); new ResizeObserver(metra).observe(cv.parentNode);
 document.fonts.load('600 13px Commissioner', 'Α1a').then(zita, () => {});
 
