@@ -338,6 +338,7 @@ function keimena(t, T) {
   if (id !== xprin) { xprin = id; $('x-m').textContent = L('Α', 'A') + (4 - i); $('x-k').textContent = '1:' + kl; [...$('x-b').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); }
 }
 
+/* SCRUB_OK: δεμένη στην κύλιση και στο κινητό, ζητήθηκε ρητά (22/12/2026). */
 /* Κύλιση → t με ορμή: ελατήριο κρίσιμης απόσβεσης (συνεχής ταχύτητα, ξεκινά μαλακά και γλιστρά ως τη θέση, χωρίς υπέρβαση).
    Η φυσική κύλιση της σελίδας δεν πειράζεται. Καμία εργασία όταν τίποτα δεν αλλάζει. */
 let top0 = 0, ypsos = 1, cur = -1, tax = 0, stox = 0, prin = 0, rid = 0;
@@ -363,7 +364,7 @@ $('x-o').onclick = () => {
   (function k(n) { const u = hrema ? 1 : cl((n - t0) / 600); orth = lr(a, orthS, om(u)); deixe(); if (u < 1) orid = requestAnimationFrame(k); })(t0);
 };
 /* Αλλαγή γλώσσας στο ίδιο σημείο της σκηνής. */
-$('t-gl').onclick = () => { try { sessionStorage.setItem('opsis-p', stox); } catch (e) {} };
+$('t-gl').onclick = () => { try { sessionStorage.setItem('opsis-p', stox); } catch (e) { /* ιδιωτική περιήγηση */ } };
 metra();
-try { const p = sessionStorage.getItem('opsis-p'); if (p !== null) { sessionStorage.removeItem('opsis-p'); scrollTo(0, top0 + p * ypsos); cur = -1; kylisi(); } } catch (e) {}
+try { const p = sessionStorage.getItem('opsis-p'); if (p !== null) { sessionStorage.removeItem('opsis-p'); scrollTo(0, top0 + p * ypsos); cur = -1; kylisi(); } } catch (e) { /* ιδιωτική περιήγηση */ }
 }
