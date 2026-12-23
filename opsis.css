@@ -1,3 +1,5 @@
+/* Σήμα ΟΨΙΣ / OPSIS: Cardo (OFL), υποσύνολο μόνο με αυτά τα γράμματα. */
+@font-face{font-family:Sima;src:url(fonts/sima.woff2) format("woff2");font-display:block}
 @font-face{font-family:Advent;src:url(fonts/advent-greek.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0370-03FF}
 @font-face{font-family:Advent;src:url(fonts/advent-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:Commissioner;src:url(fonts/commissioner-greek.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0370-03FF}
@@ -12,7 +14,7 @@ p{margin:0}a{color:inherit}
 :focus-visible{outline:2px solid var(--por);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 max(20px,(100vw - 1040px)/2);color:#fff;transition:color .5s;pointer-events:none}
-.top a{text-decoration:none;font-size:14px;padding:12px 0;pointer-events:auto;transition:opacity .4s}.top .sima{font:500 20px/1 Advent,sans-serif;letter-spacing:.08em}
+.top a{text-decoration:none;font-size:14px;padding:12px 0;pointer-events:auto;transition:opacity .4s}.top .sima{font:400 21px/1 Sima,serif;letter-spacing:.1em}
 .top nav{display:flex;gap:22px}.fos .top{color:var(--ink)}.kato .top a,.proti .top .sima{opacity:0;pointer-events:none}
 
 .film{height:3700svh;color:#fff}
@@ -21,7 +23,7 @@ p{margin:0}a{color:inherit}
 .stage article{position:absolute;left:max(20px,(100vw - 1040px)/2);bottom:max(9svh,46px);width:min(440px,100% - 40px);opacity:0;visibility:hidden;will-change:transform,opacity}
 .stage article p{color:#BCD2E8;margin-top:8px;text-wrap:pretty;transition:color .4s}.stage h2,.stage h1{transition:color .4s}
 .stage .proto{opacity:1;visibility:visible}
-.proto h1{font:700 40px/1 Commissioner,sans-serif;letter-spacing:.42em}
+.proto h1{font:400 50px/1 Sima,serif;letter-spacing:.24em}
 /* Βέλος κύλισης: στην αρχή αμέσως, αλλού όταν ο επισκέπτης μένει ακίνητος (κλάση akin). Πάτημα: επόμενο βήμα. */
 .kyl{position:absolute;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));width:56px;height:46px;margin-left:-28px;padding:0;border:0;background:none;color:#A9CBEC;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;-webkit-tap-highlight-color:transparent}
 .kyl::before{content:"";position:absolute;left:11px;top:-1px;width:34px;height:34px;border:solid currentColor;border-width:0 2px 2px 0;transform:scaleY(.5) rotate(45deg);animation:kyl 3s ease-in-out infinite}@keyframes kyl{0%,100%{translate:0 -3px;opacity:.6}50%{translate:0 5px;opacity:1}}
@@ -49,7 +51,7 @@ footer{--xsig-color:var(--ink);background:#E9EFF5;color:var(--mut);padding:22px 
 @media(max-width:800px){
   h2{font-size:27px}
   .stage article{left:20px;width:calc(100% - 40px);text-align:center;bottom:max(8svh,46px)}
-  .proto h1{font-size:32px;margin-right:-.42em}.xb{justify-content:center;gap:4px}.xb button{padding:0 11px;height:44px}#x-b button:first-child{margin-left:0}
+  .proto h1{font-size:42px;margin-right:-.24em}.xb{justify-content:center;gap:4px}.xb button{padding:0 11px;height:44px}#x-b button:first-child{margin-left:0}
   .film{height:3300svh}
   .erg{justify-content:center;margin-left:0}.erg button{padding:0 9px;height:40px;font-size:14px}.stage .dokimi{bottom:3svh}
 }
@@ -62,8 +64,8 @@ footer{--xsig-color:var(--ink);background:#E9EFF5;color:var(--mut);padding:22px 
 .intro.fevgei{opacity:0}.in-k{--w:min(94vw,152svh);width:var(--w);border:1px solid #DCE8F6;color:#fff;background:#00172F;transition:transform .7s;font-size:calc(var(--w)/100)}.fevgei .in-k{transform:scale(1.02)}
 .in-s{position:relative;overflow:hidden;border-bottom:1px solid #DCE8F6}.in-s img{display:block;width:100%;height:auto}
 .in-p{position:absolute;inset:0 -8% 0 0;background:linear-gradient(90deg,rgba(2,27,58,0),rgba(2,27,58,.9) 5%);border-left:0}.in-p::before{content:"";position:absolute;inset:0 auto 0 0;width:9%;translate:-60% 0;border-right:2px solid #E6F3FF;background:linear-gradient(90deg,rgba(159,208,255,0),rgba(159,208,255,.28))}
-.in-y{position:relative;display:flex;align-items:center;gap:2.4em;padding:1.9em 3em 2.5em}.in-y b{font:700 4.6em/1 Commissioner,sans-serif;letter-spacing:.12em}
+.in-y{position:relative;display:flex;align-items:center;gap:2.4em;padding:1.9em 3em 2.5em}.in-y b{font:400 5.3em/1 Sima,serif;letter-spacing:.1em}
 .in-y p{display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1.6em;padding-left:2.4em;border-left:1px solid #7F95AE}.in-t{font-size:1.55em;letter-spacing:.09em}.in-m{flex-basis:100%;font-size:1.2em;color:#A9C6E6}
 .in-g{position:absolute;left:3em;right:3em;bottom:1.1em;height:.22em;background:linear-gradient(90deg,var(--por) 70%,rgba(242,166,90,0));transform:scaleX(0);transform-origin:0 0}
 .paizei .in-p{transform:translateX(100%);transition:transform 2.4s cubic-bezier(.42,0,.58,1)}.paizei .in-g{transform:none;transition:transform 2.4s cubic-bezier(.42,0,.58,1)}
-@media(max-width:800px){.in-k{--w:100vw;border-inline:0;font-size:min(3.6vw,2.1svh)}.in-s{max-height:62svh}.in-y{flex-direction:column;gap:1em;padding:1.6em 1em 2.2em;text-align:center}.in-y b{font-size:2.9em;letter-spacing:.3em;margin-right:-.3em}.in-y p{justify-content:center;padding:0;border:0;gap:.5em 1.2em}.in-t{font-size:1em}.in-m{font-size:1em}.in-g{left:1.6em;right:1.6em;height:2px;background:var(--por)}}
+@media(max-width:800px){.in-k{--w:100vw;border-inline:0;font-size:min(3.6vw,2.1svh)}.in-s{max-height:62svh}.in-y{flex-direction:column;gap:1em;padding:1.6em 1em 2.2em;text-align:center}.in-y b{font-size:3.5em;letter-spacing:.2em;margin-right:-.2em}.in-y p{justify-content:center;padding:0;border:0;gap:.5em 1.2em}.in-t{font-size:1em}.in-m{font-size:1em}.in-g{left:1.6em;right:1.6em;height:2px;background:var(--por)}}

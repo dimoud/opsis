@@ -226,7 +226,7 @@ function stoFyllo(f, exo) {
   if (f > 6) {
     const e5 = 5 * z, e2 = 2.7 * z, KE = [[288, 251, 122, 13, L('Θέμα', 'Subject'), L('Γερανοφόρο όχημα τριών αξόνων', 'Three-axle crane truck')], [288, 264, 122, 11.5, L('Όψεις', 'Views'), L('Πλάγια, εμπρόσθια, οπίσθια', 'Side, front, rear')], [288, 275.5, 42, 11.5, L('Ημερομηνία', 'Date'), '23/12/2026'], [329, 275.5, 34, 11.5, L('Φύλλο', 'Sheet'), '1 / 3']];
     c.save(); gr([px(327), py(275.5), px(327), py(287), px(366), py(275.5), px(366), py(287)], INK, Math.max(.35 * z, .4));
-    const ul = R(f, 6.2, 6.3); c.globalAlpha *= ul; kei(L('Κλίμακα', 'Scale'), px(368), py(275.5) + e2 * 1.25, e2, '#4A5B6E', 500, 'left'); c.font = `700 ${9 * z}px Commissioner, sans-serif`; kei(L('ΟΨΙΣ', 'OPSIS'), px(258), py(272), 9 * z, INK, 700);
+    const ul = R(f, 6.2, 6.3); c.globalAlpha *= ul; kei(L('Κλίμακα', 'Scale'), px(368), py(275.5) + e2 * 1.25, e2, '#4A5B6E', 500, 'left'); c.font = `${10.5 * z}px Sima, serif`; c.textAlign = 'center'; c.fillStyle = INK; c.fillText(L('ΟΨΙΣ', 'OPSIS'), px(258), py(272));
     KE.forEach(([x, y, w, h, on, tx], i) => { const a = 6.3 + i * .13, u = cl((f - a) / .11), en = f > a - .01 && f < a + .13; kei(on, px(x), py(y) + e2 * 1.25, e2, '#4A5B6E', 500, 'left'); if (en) { c.strokeStyle = MPL; c.lineWidth = 2; c.strokeRect(px(x - 1.4), py(y + .5), (w - 1) * z, (h - 1) * z); } if (u > 0) { const q = plik(tx, u); kei(q, px(x), py(y + h) - 2.4 * z, e5, INK, 600, 'left'); if (en) { c.font = `600 ${e5}px Commissioner, sans-serif`; const b = px(x) + c.measureText(q).width + 2; gr([b, py(y + h) - 2 * z - e5 * .85, b, py(y + h) - 1.6 * z], MPL, 1.6); } } });
     c.restore();
   }
@@ -447,6 +447,7 @@ $('kyl').onclick = () => { const i = Math.min(Math.floor(seT(stox)) + 1, MIKH.le
 addEventListener('scroll', akin, { passive: true }); akin();
 addEventListener('scroll', kylisi, { passive: true }); new ResizeObserver(metra).observe(cv.parentNode);
 document.fonts.load('600 13px Commissioner', 'Α1a').then(zita, () => {});
+document.fonts.load('13px Sima', L('ΟΨΙΣ', 'OPSIS')).then(zita, () => {});
 
 for (let i = 0; i < 5; i++) { const b = document.createElement('button'); b.textContent = L('Α', 'A') + (4 - i); b.onclick = () => scrollTo({ top: top0 + apoT(XK + .2 + .72 * i / 4) * ypsos, behavior: hrema ? 'auto' : 'smooth' }); $('x-b').append(b); }
 for (const i of ['t-dok', 't-skip']) $(i).onclick = e => { e.preventDefault(); if (cur < .93) { cur = .93; tax = 0; } scrollTo({ top: top0 + ypsos, behavior: 'auto' }); };
