@@ -17,7 +17,7 @@ p{margin:0}a{color:inherit}
 .top a{text-decoration:none;font-size:14px;padding:12px 0;pointer-events:auto;transition:opacity .4s}.top .sima{font:400 21px/1 Sima,serif;letter-spacing:.1em}
 .top nav{display:flex;gap:22px}.fos .top{color:var(--ink)}.kato .top a,.proti .top .sima{opacity:0;pointer-events:none}
 
-.film{height:3700svh;color:#fff}
+.film{height:5080svh;color:#fff}
 .stage{position:sticky;top:0;height:100svh;overflow:clip;background:#001932}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage article{position:absolute;left:max(20px,(100vw - 1040px)/2);bottom:max(9svh,46px);width:min(440px,100% - 40px);opacity:0;visibility:hidden;will-change:transform,opacity}
@@ -52,7 +52,7 @@ footer{--xsig-color:var(--ink);background:#E9EFF5;color:var(--mut);padding:22px 
   h2{font-size:27px}
   .stage article{left:20px;width:calc(100% - 40px);text-align:center;bottom:max(8svh,46px)}
   .proto h1{font-size:42px;margin-right:-.24em}.xb{justify-content:center;gap:4px}.xb button{padding:0 11px;height:44px}#x-b button:first-child{margin-left:0}
-  .film{height:3300svh}
+  .film{height:4530svh}
   .erg{justify-content:center;margin-left:0}.erg button{padding:0 9px;height:40px;font-size:14px}.stage .dokimi{bottom:3svh}
 }
 /* κινητό σε οριζόντια θέση: τίτλος και κείμενο σε μία σειρά, κάτω από το σχέδιο */
@@ -69,3 +69,5 @@ footer{--xsig-color:var(--ink);background:#E9EFF5;color:var(--mut);padding:22px 
 .in-g{position:absolute;left:3em;right:3em;bottom:1.1em;height:.22em;background:linear-gradient(90deg,var(--por) 70%,rgba(242,166,90,0));transform:scaleX(0);transform-origin:0 0}
 .paizei .in-p{transform:translateX(100%);transition:transform 2.4s cubic-bezier(.42,0,.58,1)}.paizei .in-g{transform:none;transition:transform 2.4s cubic-bezier(.42,0,.58,1)}
 @media(max-width:800px){.in-k{--w:100vw;border-inline:0;font-size:min(3.6vw,2.1svh)}.in-s{max-height:62svh}.in-y{flex-direction:column;gap:1em;padding:1.6em 1em 2.2em;text-align:center}.in-y b{font-size:3.5em;letter-spacing:.2em;margin-right:-.2em}.in-y p{justify-content:center;padding:0;border:0;gap:.5em 1.2em}.in-t{font-size:1em}.in-m{font-size:1em}.in-g{left:1.6em;right:1.6em;height:2px;background:var(--por)}}
+/* διακόπτης γλώσσας: στόχος αφής 44 px, ίδιο ορατό κενό */
+@media(max-width:800px){#t-gl{min-width:44px;margin-left:-22px;justify-content:flex-end;text-align:right}}

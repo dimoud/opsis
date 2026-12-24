@@ -9,8 +9,9 @@ const film = $('arxi'), cv = $('cv'), c = cv.getContext('2d'), ART = [...film.qu
 const hrema = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Σειρά: [κεφάλαιο σκηνής ή όνομα στάσης, μήκος, στάση]. Στις στάσεις η σκηνή μένει στο T και δουλεύει μόνο το δικό τους σχέδιο (prosthetes). */
 const SEIRA = [[0, .7], ['eikones', 1.2, 1], ['pinelo', .85, 1], ['klimaka', 1.5, 1], ['synthesi', 1.2, 1],
-  ['diastasi', 1.7, 1], ['aftomates', 1.4, 1], ['metakinisi', 1.5, 1], ['lista', 1.6, 1], ['apoklisi', 1.6, 1], ['monades', 1.1, 1], ['pinakaki', 1.6, 1], ['epexergasia', 1.4, 1],
-  [1, 1.1], [2, 1.3], ['kentro', 1, 3], ['metrisi', 1.1, 3], [3, 1], [4, 1.2], [5, 1.1], ['ylika', 1.1, 6], [6, 1.1], [9, 1.1], [10, 1.2], [11, 2.6], ['pinakas', 1.1, 12], [12, 1], [13, 1.2], [14, .9]];
+  ['diastasi', 1.7, 1], ['eidos', 1.2, 1], ['aftomates', 1.4, 1], ['metakinisi', 1.5, 1], ['lista', 1.6, 1], ['apoklisi', 1.6, 1], ['monades', 1.1, 1], ['pinakaki', 1.6, 1], ['epexergasia', 1.4, 1],
+  ['tiallagi', 1.9, 1], ['tiopsi', 1.9, 1], ['tiproodos', 1.3, 1], ['antigrafi', 1.3, 1],
+  [1, 1.1], [2, 1.3], ['kentro', 1, 3], ['metrisi', 1.1, 3], ['fakos', 1.1, 3], ['deiktis', 1.1, 3], [3, 1], [4, 1.2], ['isioma', 1.3, 5], ['polygono', 1.2, 5], [5, 1.1], ['ylika', 1.1, 6], [6, 1.1], [9, 1.1], [10, 1.2], [11, 2.6], ['pinakas', 1.1, 12], ['proelegxos', 1.3, 12], [12, 1], [13, 1.2], [14, .9]];
 const FYL = ['diastasi', 'aftomates', 'metakinisi', 'lista', 'apoklisi', 'monades', 'pinakaki', 'epexergasia'];
 const MIKH = SEIRA.map(q => q[1]), SYN = MIKH.reduce((a, b) => a + b), XK = SEIRA.findIndex(q => q[0] === 11);
 /* Γλώσσα από το lang της σελίδας· BA: διαδρομή προς τη ρίζα από το en/. */
@@ -160,10 +161,10 @@ function kadro(f) {   // αρχή φύλλου στην οθόνη και εικ
 function deiktis(x, y, a, pat) { if (a <= 0) return; c.save(); c.globalAlpha *= a; if (pat > 0) { c.strokeStyle = MPL; c.lineWidth = 2; c.globalAlpha *= 1 - pat; c.beginPath(); c.arc(x, y, 5 + 15 * pat, 0, 7); c.stroke(); c.globalAlpha = a; } c.translate(x, y); c.scale(1.15, 1.15); c.beginPath(); [[0, 0], [0, 17], [4.2, 13.2], [7, 19.5], [9.9, 18.2], [7.2, 12.2], [12.6, 12]].forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fillStyle = INK; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.fill(); c.stroke(); c.restore(); }
 const graf = (v, mi) => mi === 1 ? ar((v / 10).toFixed(1).replace('.0', '')) + ' cm' : mi === 2 ? ar((v / 1000).toFixed(2)) + ' m' : String(v);
 const plik = (txt, u) => txt.slice(0, Math.round(txt.length * cl(u)));
-function stoFyllo(f, exo) {
-  const { z, X, Y } = kadro(f), k = z / 40, sy = z / Math.min((U + (kin ? 8 : 0)) / 420, HS / 297), px = q => X + q * z, py = q => Y + q * z, ox = q => X + (215 + (q - 4636) / 40) * z, G = py(120), zt = kin ? 11.5 : 14; let zm = lr(Math.max(z * 5.5, 8.5), zt, cl((sy - 1) / .35));
+function stoFyllo(f, exo, K) {
+  const { z, X, Y } = K || kadro(f), k = z / 40, sy = z / Math.min((U + (kin ? 8 : 0)) / 420, HS / 297), px = q => X + q * z, py = q => Y + q * z, ox = q => X + (215 + (q - 4636) / 40) * z, G = py(120), zt = kin ? 11.5 : 14; let zm = lr(Math.max(z * 5.5, 8.5), zt, cl((sy - 1) / .35));
   const vl = W / 2 - U / 2 - (kin ? 6 : 12), vt = 58, vw = U + (kin ? 12 : 24), vh = HS + 4;
-  c.save(); c.globalAlpha = 1 - exo; c.translate(0, -exo * H * .22); c.beginPath(); c.rect(vl, exo ? -H : vt, vw, vh + (exo ? H * 2 : 0)); c.clip();
+  c.save(); c.globalAlpha *= 1 - exo; c.translate(0, -exo * H * .22); c.beginPath(); c.rect(vl, exo ? -H : vt, vw, vh + (exo ? H * 2 : 0)); c.clip();
   const par = cl((sy - 1.02) / .3) * (exo ? 0 : 1); if (par > 0) { c.save(); c.globalAlpha *= par; c.fillStyle = '#DDE6EF'; c.fillRect(vl, vt, vw, vh); c.restore(); }   // επιφάνεια εργασίας πίσω από το φύλλο
   fyllo(X, Y, z, 420, 297, 40, 0, '-');
   const mi = f >= 5 && f < 6 ? (f < 5.22 ? 0 : f < 5.48 ? 1 : f < 5.76 ? 2 : 0) : 0;
@@ -179,8 +180,8 @@ function stoFyllo(f, exo) {
   /* διαστάσεις πλάγιας όψης */
   const r1 = 14, r2 = 25, yr = q => G + q * z, sol = lr(11, r2, R(f, .06, .26)), y0 = G + 3;
   const syr = R(f, 2.2, 2.42) * (1 - R(f, 2.74, 2.92)), r12 = lr(r1, 35, syr), gl = R(f, 2.44, 2.54) * (1 - R(f, 2.74, 2.92)) * .24;
-  const lath = R(f, 4.2, 4.24) * (1 - R(f, 4.72, 4.76)), ep = f >= 3.28 && f < 3.66 || f >= 4.06 && f < 4.2, x12 = ep ? MPL : lath > .5 ? '#C62828' : DX;
-  if (syr > .01) { const e = R(f, 2.2, 2.42) * (1 - R(f, 2.74, 2.92)); c.save(); c.globalAlpha *= 1 - .7 * e; diast(ox(L0), ox(L1), y0, yr(sol), graf(9257, mi), DX, 1, zm); c.restore(); } else diast(ox(L0), ox(L1), y0, yr(sol), graf(9257, mi), DX, 1, zm);
+  const lath = R(f, 4.2, 4.24) * (1 - R(f, 4.72, 4.76)), ep = f >= 3.28 && f < 3.66 || f >= 4.06 && f < 4.2, x12 = ep ? MPL : lath > .5 ? '#C62828' : DX, xs = lath > .5 ? '#C62828' : DX;
+  if (syr > .01) { const e = R(f, 2.2, 2.42) * (1 - R(f, 2.74, 2.92)); c.save(); c.globalAlpha *= 1 - .7 * e; diast(ox(L0), ox(L1), y0, yr(sol), graf(9257, mi), xs, 1, zm); c.restore(); } else diast(ox(L0), ox(L1), y0, yr(sol), graf(9257, mi), xs, 1, zm);
   const P1 = [ox(AX[0]), G - 505 * k], P2 = [ox(AX[1]), P1[1]];
   if (f > .28) {
     const p1 = R(f, .36, .4), p2 = R(f, .56, .6), kt = R(f, .64, .84), yl = lr(P1[1], yr(r12), kt), sb = 1 - R(f, .88, .96);
@@ -193,7 +194,7 @@ function stoFyllo(f, exo) {
   }
   if (f > 1) {
     AX.forEach((a, i) => { const u = R(f, 1.06 + i * .07, 1.24 + i * .07) * (1 - R(f, 1.62, 1.8)); if (u > 0) { c.save(); c.globalAlpha *= u; c.strokeStyle = POR; c.lineWidth = 2.4; c.beginPath(); c.arc(ox(a), P1[1], 545 * k, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * u); c.stroke(); c.restore(); } });
-    [[L0, AX[0], 1362], [AX[1], AX[2], 1350], [AX[2], L1, 1415]].forEach(([a, b, v], i) => diast(ox(a), ox(b), y0, yr(r1), graf(v, mi), DX, R(f, 1.32 + i * .1, 1.52 + i * .1), zm));
+    [[L0, AX[0], 1362], [AX[1], AX[2], 1350], [AX[2], L1, 1415]].forEach(([a, b, v], i) => diast(ox(a), ox(b), y0, yr(r1), graf(v, mi), xs, R(f, 1.32 + i * .1, 1.52 + i * .1), zm));
     const uh = R(f, 1.62, 1.86); if (uh > 0) { const xh = ox(L0) - 12 * z, yh = lr(G, G - 3480 * k, uh); c.save(); c.globalAlpha *= cl(uh * 3); gr([ox(L0) - 2 * z, G, xh - 4, G, xh, G, xh, yh], DX); if (uh > .97) gr([ox(2510) - 3 * z, yh, xh - 4, yh], DX); c.fillStyle = DX; for (const [q, d] of uh > .97 ? [[G, -1], [yh, 1]] : [[G, -1]]) { c.beginPath(); c.moveTo(xh, q); c.lineTo(xh - 2.2, q + 7 * d); c.lineTo(xh + 2.2, q + 7 * d); c.fill(); } c.translate(xh - 5, (G + yh) / 2); c.rotate(-Math.PI / 2); kei(graf(3480, mi), 0, 0, zm, DX); c.restore(); }
   }
   /* μετακίνηση με σύρσιμο και εντολή τακτοποίησης */
@@ -212,9 +213,9 @@ function stoFyllo(f, exo) {
       const n = i + 1, en = i === 1; let tx = graf(v, mi), xr = INK, sm = R(f, 3.72 + i * .04, 3.78 + i * .04);
       if (en && ep) { c.fillStyle = '#E3EEFB'; c.fillRect(x + 1, y + n * rh, w - 2, rh); }
       if (en && f >= 3.34 && f < 3.66) { tx = plik('2500+2630', (f - 3.36) / .2); xr = MPL; } if (en && f >= 4.08 && f < 4.2) { tx = plik('5540', (f - 4.09) / .08); xr = MPL; }
-      if (en && lath > .5) { tx = '5540'; c.fillStyle = '#FCE9DC'; c.fillRect(x + 1, y + n * rh, w - 2, rh); xr = '#A8440A'; }
+      if (en && lath > .5) { tx = '5540'; c.fillStyle = '#F9D9D6'; c.fillRect(x + 1, y + n * rh, w - 2, rh); xr = '#B71C1C'; }
       tt(kd, x + 8, n, '#4A5B6E'); tt(on, k2 + 6, n, INK); tt(tx, k3 - 8, n, xr, 600, 'right');
-      if (en && lath > .5) tt('≠', k3 + 19, n, '#A8440A', 700, 'center'); else if (sm > 0) { c.save(); c.globalAlpha *= sm; tt('✓', k3 + 19, n, '#2E7D32', 700, 'center'); c.restore(); }
+      if (i < 5 && lath > .5) tt('⚠', k3 + 19, n, '#C62828', 700, 'center'); else if (sm > 0) { c.save(); c.globalAlpha *= sm; tt('✓', k3 + 19, n, '#2E7D32', 700, 'center'); c.restore(); }
     });
     const g = []; for (let i = 1; i < 7; i++) g.push(x, y + i * rh, x + w, y + i * rh); g.push(k2, y, k2, y + h, k3, y, k3, y + h); gr(g, '#C9D7E6', 1); c.strokeStyle = '#8FA6BE'; c.lineWidth = 1.2; c.strokeRect(x, y, w, h);
     /* επιλογή της ισχύουσας τιμής */
@@ -258,6 +259,113 @@ function xarti(q) {
   return { w: lr(w, h, o), h: lr(h, w, o), k: g(ORI[i][0], ORI[i + 1][0]) * Math.pow(g(KAT[i][0], KAT[i + 1][0]) / g(ORI[i][0], ORI[i + 1][0]), o), y: lr(l(ORI[i][1], ORI[i + 1][1]), l(KAT[i][1], KAT[i + 1][1]), o) };
 }
 
+/* ---- οι νέες στάσεις (έκδοση 31) ----
+   Τα παράθυρα αποτελέσματος ΤΝ είναι στιγμιότυπα του ίδιου του προγράμματος, με το δικό μας γερανοφόρο και πραγματική απόκριση του Codex. */
+const STI = { a: new Image(), o: new Image() }; const STA = { a: 'img/ti-allagi.webp', o: 'img/ti-opsi.webp' };
+for (const k in STI) { STI[k].decoding = 'async'; STI[k].onload = () => zita(); }
+const NEES = ['eidos', 'tiallagi', 'tiopsi', 'tiproodos', 'antigrafi'], PRA = '#2E9E57', eno = (a, b, x, y) => R(nu, a, b) * (1 - R(nu, x, y));
+function pan(x, y, w, h, a) { c.globalAlpha *= a; c.save(); c.shadowColor = 'rgba(2,27,58,.34)'; c.shadowBlur = 22 * r; c.shadowOffsetY = 6 * r; c.fillStyle = '#F5F7FA'; c.beginPath(); c.roundRect(x, y, w, h, 7); c.fill(); c.restore(); c.strokeStyle = '#A9B8C9'; c.lineWidth = 1; c.beginPath(); c.roundRect(x, y, w, h, 7); c.stroke(); }
+function kou(x, y, w, h, t, on, z = 13) { c.fillStyle = on ? '#1F3A5F' : '#fff'; c.beginPath(); c.roundRect(x, y, w, h, 4); c.fill(); c.strokeStyle = on ? '#1F3A5F' : '#A9B8C9'; c.lineWidth = 1; c.stroke(); kei(t, x + w / 2, y + h / 2 + z * .36, z, on ? '#fff' : INK, on ? 600 : 500); }
+function pedio(x, y, w, h, t, en) { c.fillStyle = '#fff'; c.fillRect(x, y, w, h); c.strokeStyle = en ? MPL : '#A9B8C9'; c.lineWidth = en ? 2 : 1; c.strokeRect(x, y, w, h); }
+/** Στιγμιότυπο του προγράμματος, ολόκληρο μέσα στην ελεύθερη ζώνη. */
+function stig(im, u, KO) {   // KO: τα δύο μισά [x, y, w, h], στο όρθιο κινητό το ένα κάτω από το άλλο ώστε να διαβάζονται
+  if (u <= 0 || !im.complete || !im.naturalWidth) return;
+  if (kin && H > W) {
+    const nw = im.naturalWidth, nh = im.naturalHeight, b = KO[0][2] * nw / (KO[0][3] * nh), g = 8, w = Math.min(U - 4, (HS - g - 16) / 2 * b), h = w / b, x = W / 2 - w / 2, y = YC - h - g / 2 + (1 - u) * 46;
+    c.save(); pan(x - 8, y - 8, w + 16, 2 * h + g + 16, u); c.imageSmoothingQuality = 'high'; KO.forEach((q, i) => c.drawImage(im, q[0] * nw, q[1] * nh, q[2] * nw, q[3] * nh, x, y + i * (h + g), w, h)); c.restore(); return;
+  }
+  const b = im.naturalWidth / im.naturalHeight, w = Math.min(U + (kin ? 20 : 0), (HS + (kin ? 0 : 14)) * b), h = w / b;
+  c.save(); c.globalAlpha *= u; c.imageSmoothingQuality = 'high'; c.drawImage(im, W / 2 - w / 2, YC - h / 2 + (1 - u) * 46, w, h); c.restore();
+}
+const kadroM = (a, b, u) => { const z = a[0] * Math.pow(b[0] / a[0], u), q = Math.abs(b[0] - a[0]) < 1e-6 ? u : (z - a[0]) / (b[0] - a[0]); return { z, X: W / 2 - lr(a[1], b[1], q) * z, Y: YC - lr(a[2], b[2], q) * z }; };
+function nees() {
+  const Z0 = Math.min((U + (kin ? 8 : 0)) / 420, HS / 297), K0 = [Z0, 210, 148.5];
+  if (STI.a.src === '') for (const k in STI) STI[k].src = BA + STA[k];
+  if (N === 'eidos') {                           // τι μετρά η διάσταση, με ένα κλικ
+    stoFyllo(1, 0); const { z, X, Y } = kadro(1), k = z / 40, xd = X + (215 + ((AX[0] + AX[1]) / 2 - 4636) / 40) * z, yd = Y + 134 * z, a = eno(.1, .2, .84, .93), ok = nu > .5;
+    const T = EN ? ['Overall length', 'Overall height', 'Overall width', 'Wheelbase 1–2', 'Wheelbase 2–3', 'Wheelbase 3–4', 'Front overhang', 'Rear overhang'] : ['Ολικό μήκος', 'Ολικό ύψος', 'Ολικό πλάτος', 'Μεταξόνιο 1–2', 'Μεταξόνιο 2–3', 'Μεταξόνιο 3–4', 'Εμπρ. πρόβολος', 'Οπ. πρόβολος'];
+    if (a > 0) { const w = Math.min(U - 16, 340), bh = 30, h = 50 + 4 * (bh + 6), xam = HS < 300, x = xam ? W / 2 + U / 2 - w - 6 : W / 2 - w / 2, y = xam ? 58 + (HS - h) / 2 : Math.max(66, yd - 34 - h - 505 * k); c.save(); pan(x, y, w, h, a); kei(L('Τι μετριέται', 'What it measures'), x + 14, y + 26, 14, INK, 700, 'left');
+      T.forEach((q, i) => kou(x + 12 + (i % 2) * (w - 18) / 2, y + 40 + (i >> 1) * (bh + 6), (w - 30) / 2, bh, q, ok && i === 3)); const cx = x + 12 + (w - 18) / 2 + (w - 30) * .32, cy = y + 40 + bh + 6 + bh * .6; deiktis(lr(cx + 70, cx, R(nu, .24, .44)), lr(cy + 110, cy, R(nu, .24, .44)), R(nu, .2, .26), nu > .47 ? cl((nu - .47) / .1) : 0); c.restore(); }
+    simata(L('Χ12 · 1ος έως 2ος άξονας', 'X12 · axle 1 to axle 2'), xd, yd - (kin ? 28 : 36), MPL, eno(.54, .62, .9, .98), kin ? 12 : 13.5);
+  }
+  if (N === 'tiallagi') {                        // περιοχή και οδηγία, μετά το παράθυρο σύγκρισης
+    const K1 = [Math.min(U / 82, HS / (kin ? 66 : 54)), kin ? 188.3 : 189, kin ? 113 : 109], u = R(nu, .02, .16) * (1 - R(nu, .74, .86)), K = kadroM(K0, K1, u), sx = q => K.X + (215 + (q - 4636) / 40) * K.z, sy = q => K.Y + (120 + q / 40) * K.z, s = eno(.54, .64, .92, 1);
+    c.save(); c.globalAlpha *= 1 - .75 * s; stoFyllo(8, 0, K); c.restore();
+    const a = eno(.16, .19, .54, .62), d = R(nu, .19, .3), x0 = sx(2990), y0 = sy(-852), x1 = lr(x0, sx(4150), d), y1 = lr(y0, sy(-285), d);
+    if (a > 0) {
+      c.save(); c.globalAlpha *= a; c.fillStyle = 'rgba(21,101,192,.09)'; c.fillRect(x0, y0, x1 - x0, y1 - y0); c.strokeStyle = MPL; c.lineWidth = 2; c.setLineDash([7, 5]); c.strokeRect(x0, y0, x1 - x0, y1 - y0); c.setLineDash([]); deiktis(x1, y1, 1 - R(nu, .32, .36), 0);
+      const p = R(nu, .3, .35), w = Math.min(U - 12, 470), z = kin ? 13 : 14, h = 82, x = W / 2 - w / 2, y = Math.min(y1 + 16, 58 + HS - h - 2), G = EN ? ['Replace the fuel tank with a toolbox', 'with two doors, at the same height.'] : ['Αντικατάστησε τη δεξαμενή καυσίμου με', 'κιβώτιο εργαλείων με δύο πόρτες, στο ίδιο ύψος.'];
+      if (p > 0) { pan(x, y, w, h, p); kei(L('Τι να αλλάξει μέσα στο πλαίσιο;', 'What should change inside the frame?'), x + 12, y + 20, z, INK, 600, 'left'); pedio(x + 10, y + 28, w - 20, 46, '', true); const n = G[0].length + G[1].length, q = Math.round(n * cl((nu - .35) / .15)); kei(G[0].slice(0, q), x + 18, y + 46, z, INK, 500, 'left'); kei(G[1].slice(0, Math.max(q - G[0].length, 0)), x + 18, y + 65, z, INK, 500, 'left'); }
+      c.restore();
+    }
+    stig(STI.a, s, [[.033, .1, .467, .567], [.503, .1, .467, .567]]);
+  }
+  if (N === 'tiopsi') {                          // φωτογραφίες, κάλυψη, ολικές διαστάσεις, μετά το παράθυρο αποτελέσματος
+    const v = eno(.02, .1, .92, 1), s = eno(.56, .66, .92, 1), a = eno(.06, .12, .54, .62); c.save(); c.globalAlpha *= 1 - .75 * v; stoFyllo(8, 0); c.restore();
+    if (a > 0) {
+      const w = Math.min(U - 4, kin ? 420 : 760, HS * 1.55), g = 10, wl = kin ? w - 24 : (w - 24 - g) * .7, hl = wl * 2 / 3, ws = kin ? (w - 24 - g) / 2 : w - 24 - g - wl, hs = kin ? ws * .72 : (hl - g) / 2, hf = 46, h = 12 + hl + (kin ? g + hs : 0) + 10 + hf + 10, k = Math.min(1, (HS + 4) / h);
+      c.save(); c.translate(W / 2, YC); c.scale(k, k); const x = -w / 2, y = -h / 2 + (1 - a) * 30; pan(x, y, w, h, a);
+      const F = [[FO[0], x + 12, y + 12, wl, hl], [FO[1], kin ? x + 12 : x + 12 + wl + g, kin ? y + 12 + hl + g : y + 12, ws, hs], [FO[2], kin ? x + 12 + ws + g : x + 12 + wl + g, kin ? y + 12 + hl + g : y + 12 + hs + g, ws, hs]];
+      F.forEach(([q, l, p, fw, fh], i) => {
+        const m = R(nu, .08 + i * .05, .16 + i * .05); if (m <= 0 || !q.f.complete || !q.f.naturalWidth) return; const nw = q.f.naturalWidth, nh = q.f.naturalHeight, b = fw / fh, cw = Math.min(nw, nh * b), ch = cw / b, oy = (nh - ch) * (i === 1 ? 1 : .55);
+        c.save(); c.globalAlpha *= m; c.drawImage(q.f, (nw - cw) / 2, oy, cw, ch, l, p, fw, fh);
+        if (i === 1) { const e = R(nu, .28, .36), f = fw / cw, px = l + (.385 * nw - (nw - cw) / 2) * f, py = p + (.868 * nh - oy) * f; if (e > 0) { c.fillStyle = '#fff'; c.fillRect(px, py, .22 * nw * f * e, .062 * nh * f); c.strokeStyle = MPL; c.lineWidth = 1.4; c.strokeRect(px, py, .22 * nw * f * e, .062 * nh * f); } }
+        const tl = i ? String(i + 1) : L('1 κύρια', '1 main'); c.font = '600 12.5px Commissioner, sans-serif'; const tw = c.measureText(tl).width + 14; c.fillStyle = '#001932'; c.fillRect(l, p, tw, 22); kei(tl, l + 7, p + 15.5, 12.5, '#fff', 600, 'left'); c.restore();
+      });
+      const fy = y + h - hf - 10, fw = (w - 24 - 2 * g) / 3; [[L('Μήκος, mm', 'Length, mm'), '9257'], [L('Ύψος, mm', 'Height, mm'), '3480'], [L('Πλάτος, mm', 'Width, mm'), '2550']].forEach(([o, t], i) => { const q = cl((nu - .37 - i * .04) / .035), l = x + 12 + i * (fw + g); kei(o, l, fy + 11, 12, '#4A5B6E', 500, 'left'); pedio(l, fy + 17, fw, 28, '', q > 0 && q < 1); kei(plik(t, q), l + 8, fy + 36, 14, INK, 600, 'left'); }); c.restore();
+    }
+    stig(STI.o, s, [[.033, .085, .467, .5], [.503, .085, .467, .5]]);
+  }
+  if (N === 'tiproodos') {                       // στάδια, μπάρα, σειρά αναμονής
+    stoFyllo(8, 0); const a = eno(.06, .15, .88, .97), w = Math.min(U - 16, 360), h = 226, x = kin ? W / 2 - w / 2 : W / 2 + U / 2 - w - 8, y = 58 + HS - h - (kin ? 4 : 14) + (1 - a) * 30, q = cl((nu - .16) / .62) * 4, S = EN ? ['Codex starts', 'Reads the images', 'Draws', 'Saves the result'] : ['Ξεκινά το Codex', 'Διαβάζει τις εικόνες', 'Σχεδιάζει', 'Αποθηκεύει το αποτέλεσμα'], en = q >= 4;
+    if (a > 0) { c.save(); pan(x, y, w, h, a); kei(L('Εργασία με ΤΝ σε εξέλιξη', 'AI task in progress'), x + 14, y + 25, 14.5, INK, 700, 'left');
+      S.forEach((t, i) => { const o = q >= i + 1, n = !o && q >= i; kei((o ? '✓' : n ? '●' : '○'), x + 22, y + 52 + i * 23, 13.5, o ? '#2E7D32' : n ? MPL : '#8A94A0', 700); kei(t, x + 38, y + 52 + i * 23, 13.5, o ? '#2E7D32' : n ? MPL : '#6B7F95', n ? 600 : 500, 'left'); });
+      c.fillStyle = '#D5DFEA'; c.beginPath(); c.roundRect(x + 14, y + 137, w - 28, 8, 4); c.fill(); c.fillStyle = MPL; if (q > 0) { c.beginPath(); c.roundRect(x + 14, y + 137, Math.max((w - 28) * q / 4, 8), 8, 4); c.fill(); }
+      gr([x + 14, y + 160, x + w - 14, y + 160], '#C9D7E6', 1); const e = R(nu, .36, .46); kei(L('Σε αναμονή', 'Waiting'), x + 14, y + 180, 13, '#4A5B6E', 600, 'left'); if (e > 0) { c.globalAlpha *= e; c.fillStyle = en ? '#E3EEFB' : '#fff'; c.beginPath(); c.roundRect(x + 14 + (1 - e) * 40, y + 189, w - 28, 26, 4); c.fill(); c.strokeStyle = en ? MPL : '#A9B8C9'; c.stroke(); kei(en ? L('Εμπρόσθια όψη: ξεκινά', 'Front view: starting') : L('Εμπρόσθια όψη από φωτογραφίες', 'Front view from photographs'), x + 26 + (1 - e) * 40, y + 206.5, 13, en ? MPL : INK, 500, 'left'); } c.restore(); }
+  }
+  if (N === 'antigrafi') {                       // όψη με τη διάστασή της σε δεύτερο φύλλο
+    const u = eno(.02, .2, .84, .99), z1 = kin ? Math.min(Z0, (HS - 16) / 2 / 297) : Math.min(Z0, (U - 26) / 2 / 420), z = lr(Z0, z1, u), dx = kin ? 0 : (420 * z1 + 26) / 2 * u, dy = kin ? (297 * z1 + 16) / 2 * u : 0, X = W / 2 - 210 * z - dx, Y = YC - 148.5 * z - dy, X2 = W / 2 - 210 * z1 + (kin ? 0 : (420 * z1 + 26) / 2) + (1 - u) * W * .4, Y2 = YC - 148.5 * z1 + (kin ? (297 * z1 + 16) / 2 : 0);
+    stoFyllo(8, 0, { z, X, Y }); c.save(); c.globalAlpha *= u; fyllo(X2, Y2, z1, 420, 297, 40, 0, '-'); kei('1:40', X2 + 393 * z1, Y2 + 284.4 * z1, Math.max(5.6 * z1, 7), INK, 700); c.restore();
+    const q = FO[1], m = R(nu, .4, .64), k = z1 / 40, fx = lr(X + 78 * z, X2 + 210 * z1, m), fy = lr(Y + 248 * z, Y2 + 170 * z1, m) - Math.sin(m * Math.PI) * 26, se = eno(.24, .28, .86, .92), kf = lr(z / 40, k, m);
+    if (se > 0) { c.save(); c.globalAlpha *= se; c.strokeStyle = MPL; c.lineWidth = 1.6; c.setLineDash([6, 4]); c.strokeRect(X + 35 * z, Y + 149 * z, 86 * z, 113 * z); c.setLineDash([]); if (m > 0 && q.s.complete && q.s.naturalWidth) { c.drawImage(q.s, fx + q.x * kf, fy + q.y * kf, q.w * kf, q.h * kf); diast(fx - q.d * kf, fx + q.d * kf, fy + 3, fy + 11 * kf * 40, '2550', DX, 1, Math.max(kf * 40 * 5.5, 8.5)); } c.restore(); }
+    simata('Ctrl+C', X + 78 * z, Y + 136 * z, MPL, eno(.28, .32, .8, .86), 13); simata('Ctrl+V', X2 + 210 * z1, Y2 + 56 * z1, MPL, eno(.6, .66, .8, .86), 13);
+  }
+}
+/** Βοηθήματα και σχήματα πάνω στο όχημα: φακός, δείκτης, ίσιωμα, πολύγωνο. */
+function neaErgaleia(X, Y, s, g) {
+  const xx = q => X + q * s, yy = q => Y + q * s, a = eno(.08, .18, .88, .97); if (a <= 0) return;
+  if (N === 'fakos') {
+    const D = [[2590, -3330], [1370, -505], [3560, -570], [6500, -505]], v = cl((nu - .16) / .7) * 3, i = Math.min(Math.floor(v), 2), u = om(cl((v - i - .25) / .6)), qx = lr(D[i][0], D[i + 1][0], u), qy = lr(D[i][1], D[i + 1][1], u), x = xx(qx), y = yy(qy), RF = Math.min(kin ? 74 : 104, HS * .27), M = 3.2, lx = cl(x + RF * .95, RF + 6, W - RF - 6), ly = cl(y - RF * .95, 58 + RF, 58 + HS - RF);
+    c.save(); c.globalAlpha *= a; c.beginPath(); c.arc(lx, ly, RF, 0, 7); c.fillStyle = '#04234A'; c.fill(); c.save(); c.clip(); plagia(lx - qx * s * M, ly - qy * s * M, s * M, g, '#F3F9FF', '#F3F9FF', 1.2); gr([lx - 14, ly, lx + 14, ly, lx, ly - 14, lx, ly + 14], POR, 1.6); c.restore(); c.strokeStyle = POR; c.lineWidth = 2; c.beginPath(); c.arc(lx, ly, RF, 0, 7); c.stroke(); gr([x - 9, y, x + 9, y, x, y - 9, x, y + 9], POR, 1.6); c.restore();
+  }
+  if (N === 'deiktis') {
+    const T = EN ? ['Cross', 'Open cross', 'Arrow', 'Circle'] : ['Σταυρός', 'Με κενό', 'Βελάκι', 'Κύκλος'], q = Math.min(Math.floor(cl((nu - .16) / .7) * 4), 3), v = cl((nu - .16) / .7) * 4 - q, d = 12 + 52 * om(cl(v / .8)), w = Math.min(U - 8, 520), h = 142, x = W / 2 - w / 2, y = YC - h / 2 - (kin ? 0 : 10), b = (w - 20) / 4;
+    c.save(); pan(x, y, w, h, a); T.forEach((t, i) => { const on = i === q, cx = x + 10 + (i + .5) * b, cy = y + 56, e = (on ? d : 24) / 2; if (on) { c.fillStyle = '#E3EEFB'; c.beginPath(); c.roundRect(x + 10 + i * b + 3, y + 10, b - 6, h - 20, 5); c.fill(); }
+      const k = on ? MPL : INK; if (i === 0) gr([cx - e, cy, cx + e, cy, cx, cy - e, cx, cy + e], k, 1.8); if (i === 1) gr([cx - e, cy, cx - e * .3, cy, cx + e * .3, cy, cx + e, cy, cx, cy - e, cx, cy - e * .3, cx, cy + e * .3, cx, cy + e], k, 1.8);
+      if (i === 2) { c.save(); c.translate(cx - e * .5, cy - e); c.scale(e / 10, e / 10); c.beginPath(); [[0, 0], [0, 17], [4.2, 13.2], [7, 19.5], [9.9, 18.2], [7.2, 12.2], [12.6, 12]].forEach((p, j) => j ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fillStyle = k; c.fill(); c.restore(); }
+      if (i === 3) { c.strokeStyle = k; c.lineWidth = 1.8; c.beginPath(); c.arc(cx, cy, e, 0, 7); c.stroke(); c.fillStyle = k; c.beginPath(); c.arc(cx, cy, 2, 0, 7); c.fill(); } kei(t, cx, y + h - 34, kin ? 12 : 13.5, k, on ? 700 : 500); if (on) kei(Math.round(d) + ' px', cx, y + h - 17, 12, MPL, 500); }); c.restore();
+  }
+  const w = kin ? 1.6 : 2, st = (x, y, u) => stavros(x, y, u, X, Y, s);
+  if (N === 'isioma') {
+    const A = [3240, -2720], e = R(nu, .2, .46), gw = lr(15, 5, R(nu, .28, .46)), is = gw <= 7 && nu > .3, te = nu > .72, qx = lr(3400, 9300, e), dy = Math.tan(gw * Math.PI / 180) * (qx - A[0]), x0 = xx(A[0]), y0 = yy(A[1]), x1 = xx(qx), y1 = y0 - dy * s;
+    c.save(); c.globalAlpha *= a; if (is && !te) { c.setLineDash([9, 6]); gr([0, y0, W, y0], PRA, 1.4); c.setLineDash([]); }
+    gr([x0, y0, x1, is ? y0 : y1], is && !te ? '#4CD07D' : POR, is && !te ? w + 2.2 : w); c.fillStyle = POR; c.beginPath(); c.arc(x0, y0, 4, 0, 7); c.fill(); c.restore();
+    const ly = is ? y0 : y1; st(x1, te ? y0 : y1, a * (1 - R(nu, .76, .84))); simata(is ? L('οριζόντια', 'horizontal') : Math.round(gw) + '°', cl(x1 - 50, 60, W - 70), Math.max(ly - 26, 74), is ? '#4CD07D' : POR, a * (1 - R(nu, .72, .78)), 13, '#06203F');
+  }
+  if (N === 'polygono') {
+    const PL = [6, 3, 8, 12], v = cl((nu - .36) / .5) * 4, i = Math.min(Math.floor(v), 3), n = PL[i], b = R(nu, .16, .32), rp = 620 * b, cx = 6200, cy = -2880, x = xx(cx), y = yy(cy), rr = rp * s;
+    c.save(); c.globalAlpha *= a; c.fillStyle = 'rgba(0,25,50,.78)'; c.strokeStyle = POR; c.lineWidth = w; c.beginPath(); for (let j = 0; j < n; j++) { const f = -Math.PI / 2 + j * 2 * Math.PI / n; c[j ? 'lineTo' : 'moveTo'](x + rr * Math.cos(f), y + rr * Math.sin(f)); } c.closePath(); c.fill(); c.stroke();
+    c.globalAlpha = a * .55; c.setLineDash([4, 5]); c.lineWidth = 1; c.beginPath(); c.arc(x, y, rr, 0, 7); c.stroke(); c.setLineDash([]); gr([x - 6, y, x + 6, y, x, y - 6, x, y + 6], '#fff', 1.4); c.restore();
+    st(x, y - rr, a * (1 - R(nu, .33, .38))); simata(L('Γωνίες ', 'Corners ') + n, x + Math.max(620 * s, 40) + (kin ? 48 : 64), y, POR, a * R(nu, .34, .4), 13.5, '#1C1206');
+  }
+}
+function proelegxos() {                          // στοιχεία στο πινακάκι πριν από το PDF, συμβουλευτικά
+  const a = eno(.1, .2, .82, .93); if (a <= 0) return; const w = Math.min(U - 8, 440), h = 208, x = W / 2 - w / 2, y = YC - h / 2 + (1 - a) * 30, z = kin ? 13 : 14, k = kin ? 134 : 142, T = kin ? L('Γερανοφόρο όχημα', 'Crane truck') : L('Γερανοφόρο όχημα τριών αξόνων', 'Three-axle crane truck'), q = cl((nu - .3) / .24);
+  c.save(); pan(x, y, w, h, a); kei(L('Στοιχεία στο πινακάκι πριν από το PDF', 'Title block details before PDF'), x + 16, y + 28, z + 1, INK, 700, 'left'); kei(L('Ο τίτλος είναι ακόμη ο γενικός.', 'The title is still the default one.'), x + 16, y + 52, z, '#4A5B6E', 500, 'left');
+  [[L('Τίτλος σχεδίου', 'Drawing title'), plik(T, q)], [L('Αριθμός πλαισίου', 'Chassis number'), '']].forEach(([o, t], i) => { const fy = y + 68 + i * 42; kei(o, x + 16, fy + 20, z, INK, 500, 'left'); pedio(x + k, fy, w - k - 16, 31, '', i === 0 && q > 0 && q < 1); kei(t, x + k + 9, fy + 20, z, INK, 600, 'left'); });
+  const bw = kin ? 138 : 150, bx = x + w - bw - 16, by = y + h - 46; kou(bx, by, bw, 32, L('Συνέχεια σε PDF', 'Continue to PDF'), true, z); deiktis(lr(bx - 40, bx + bw * .6, R(nu, .58, .7)), lr(by - 60, by + 18, R(nu, .58, .7)), R(nu, .56, .6), nu > .72 ? cl((nu - .72) / .08) : 0); c.restore();
+}
+
 /* ---- οι στάσεις ---- */
 const YL = EN ? ['lines', 'cross-hatch', 'metal', 'concrete', 'earth', 'sand'] : ['απλή διαγράμμιση', 'σταυρωτή διαγράμμιση', 'μέταλλο', 'σκυρόδεμα', 'χώμα', 'άμμος'], TYX = Array.from({ length: 900 }, (_, i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); });
 function motivo(m, l, p, w, h) {
@@ -296,7 +404,7 @@ function prosthetes(t, X, Y, s) {
 }
 
 /* Κεφάλαια 2, 4, 5, 6: έλξη, κόψιμο, σχεδίαση, μέτρο που ορίζει το σχήμα. Σταυρόνημα όπως σε κάθε σχεδιαστικό. */
-const eik = new Image(); let SXB = { x: 0, y: 0, w: 1, h: 1 };
+const eik = new Image(); eik.onload = () => zita(); let SXB = { x: 0, y: 0, w: 1, h: 1 };
 const KOK = '#FF7A6E', ST = [[3240, -2110, 'άκρο'], [6270, -2110, 'μέσο'], [6500, -505, 'κέντρο'], [9260, -1080, 'άκρο']];
 const KOM = [[-650, -505, 865, -505], [1370, -1650, 1370, -1010], [1875, -505, 5995, -505], [6500, -1650, 6500, -1010], [7005, -505, 7345, -505], [7850, -1650, 7850, -1010], [8355, -505, 10000, -505]];
 const MEN = [[865, -505, 1875, -505], [1370, -1010, 1370, 0], [5995, -505, 7005, -505], [6500, -1010, 6500, 0], [7345, -505, 8355, -505], [7850, -1010, 7850, 0]];
@@ -312,7 +420,7 @@ function ergaleia(t, X, Y, s, g) {
     if (m > 0) { c.save(); c.globalAlpha = a * m; c.strokeStyle = POR; c.lineWidth = 2.2; const e = 8, p = xx(n[0]), q = yy(n[1]); c.beginPath(); if (n[2] === 'άκρο') c.rect(p - e, q - e, 2 * e, 2 * e); else if (n[2] === 'μέσο') { c.moveTo(p, q - e - 1); c.lineTo(p + e + 1, q + e - 1); c.lineTo(p - e - 1, q + e - 1); c.closePath(); } else c.arc(p, q, e + 1, 0, 7); c.stroke(); c.restore(); c.save(); c.globalAlpha = a; const dx = p > W - 70 ? -44 : 44; simata(EN ? { άκρο: 'endpoint', μέσο: 'midpoint', κέντρο: 'centre' }[n[2]] : n[2], p + dx, q - 24, POR, m, 13, '#1C1206'); c.restore(); }
   }
   if (t > 4 && t < 5.06) {              // κόψιμο και επέκταση
-    const a = R(t, 4.06, 4.16) * (1 - R(t, 4.93, 5.03)), v = cl((t - 4.2) / .42), cx = lr(-900, 10300, v), kym = q => -505 + 520 * -Math.sin((q - 865) / 2565 * Math.PI) * (q < 865 || q > 8355 ? .7 : 1) - 380;
+    const a = R(t, 4.06, 4.16) * (1 - R(t, 4.88, 4.985)), v = cl((t - 4.2) / .42), cx = lr(-900, 10300, v), kym = q => -505 + 520 * -Math.sin((q - 865) / 2565 * Math.PI) * (q < 865 || q > 8355 ? .7 : 1) - 380;
     c.save(); c.globalAlpha = a; gr(MEN.flat().map((q, i) => i % 2 ? yy(q) : xx(q)), POR, w);
     KOM.forEach((k, i) => { const m = (k[0] + k[2]) / 2, d = cx - m, b = d < 0 ? 1 : 1 - cl(d / 650); if (b <= 0) return; c.globalAlpha = a * b; gr([xx(k[0]), yy(k[1]), xx(k[2]), yy(k[3])], d < -500 ? POR : KOK, d < -500 ? w : w + 1); });
     if (v > 0 && v < 1) { c.globalAlpha = a * .9; c.strokeStyle = KOK; c.lineWidth = 1.4; c.setLineDash([4, 4]); c.beginPath(); for (let i = 0; i <= 40; i++) { const q = lr(Math.max(cx - 2600, -900), cx, i / 40), m = KOM.reduce((o, k) => { const h = (k[0] + k[2]) / 2, e = Math.abs(q - h); return e < o[0] ? [e, (k[1] + k[3]) / 2] : o; }, [1e9, 0]); const y = lr(m[1] - 260 * Math.sin(q / 420), m[1], Math.exp(-m[0] / 300)); i ? c.lineTo(xx(q), yy(y)) : c.moveTo(xx(q), yy(y)); } c.stroke(); c.setLineDash([]); }
@@ -359,11 +467,11 @@ function zografise(t) {
       c.globalAlpha *= asth; plagiaK(X, Y, s, g, LEF, xb, pax); c.restore();
     }
     if (sar > 0 && sar < 1) { gr([xs, 60, xs, H * .66], POR, 2); simata('DWG', cl(xs - 44, 40, W - 40), 84, POR, 1, 13, '#1C1206'); }
-    const ff = ['eikones', 'pinelo', 'klimaka', 'synthesi'].indexOf(N); if (ff >= 0) fotografies(ff + nu, 0); else if (FYL.includes(N)) stoFyllo(FYL.indexOf(N) + nu, 0); else if (t >= 1 && t < 1.2) stoFyllo(8, R(t, 1, 1.18));
+    const ff = ['eikones', 'pinelo', 'klimaka', 'synthesi'].indexOf(N); if (ff >= 0) fotografies(ff + nu, 0); else if (FYL.includes(N)) stoFyllo(FYL.indexOf(N) + nu, 0); else if (NEES.includes(N)) nees(); else if (t >= 1 && t < 1.2) stoFyllo(8, R(t, 1, 1.18));
     if (an > .02) {   // από πού έφυγε ο βραχίονας
       c.save(); c.globalAlpha *= an * .4; c.setLineDash([3, 5]); c.translate(X, Y); c.scale(s, s); c.translate(...PEIR); c.rotate(-4 * Math.PI / 180); c.setLineDash([3 / s, 5 / s]); grammes(B.slice(0, 2), s, LEF, .7); c.restore();
     }
-    ergaleia(t, X, Y, s, g); prosthetes(t, X, Y, s);
+    ergaleia(t, X, Y, s, g); prosthetes(t, X, Y, s); if (N) neaErgaleia(X, Y, s, g);
     /* μεγέθυνση */
     const fa = R(ta, 5.12, 5.5);
     if (fa > 0) {
@@ -392,20 +500,21 @@ function zografise(t) {
     const pw = Math.min(U + (kin ? 12 : 0), HS * 2250 / 1320), q = pw / 2250, px = W / 2 - pw / 2, py = YC - 660 * q;
     const af = (1 - ap) * te;
     if (af > 0) for (const [i, a, dx] of [[2, .1, .2], [1, .03, .1]]) { c.save(); c.translate(W / 2 + dx * U * te * .55, YC + te * 6 * i); c.rotate(a * te); fyllo(-x.w * zz / 2, -x.h * zz / 2, zz, x.w, x.h, x.k, x.y, 'O', af); c.restore(); }
-    if (t > 11 && !eik.src) eik.src = kin && devicePixelRatio < 3 ? BA + 'img/app3-1100.webp' : BA + 'img/app3.webp';
+    if (t > 11 && !eik.src) eik.src = kin && devicePixelRatio < 3 ? BA + 'img/app4-1100.webp' : BA + 'img/app4.webp';
     const im = R(t, 13.12, 13.42) * (1 - dk);
     if (im > 0 && eik.complete && eik.naturalWidth) { c.save(); c.globalAlpha = im; c.shadowColor = 'rgba(2,27,58,.28)'; c.shadowBlur = 40 * r; c.shadowOffsetY = 14 * r; c.fillStyle = '#fff'; c.fillRect(px, py, pw, 1320 * q); c.shadowColor = 'transparent'; c.imageSmoothingQuality = 'high'; c.drawImage(eik, px, py, pw, 1320 * q); c.restore(); }
     const fa = pa * (1 - R(t, 13.44, 13.56));
     if (fa > 0) {
-      const m = (u, v) => lr(u, v, ap), e = (u, v) => u * Math.pow(v / u, ap), w = e(x.w, 420), h = e(x.h, 297), zf = zz * Math.pow(1024 * q / 420 / zz, ap); c.save(); c.globalAlpha = fa;
-      c.translate(m(W / 2 - te * U * .06, px + (686 + 512) * q), m(YC + dy, py + (293 + 361.5) * q)); c.rotate(te * -.05 * (1 - ap)); fyllo(-w * zf / 2, -h * zf / 2, zf, w, h, e(x.k, 40), e(x.y, 219.8), 'P');
+      const m = (u, v) => lr(u, v, ap), e = (u, v) => u * Math.pow(v / u, ap), w = e(x.w, 420), h = e(x.h, 297), zf = zz * Math.pow(771 * q / 420 / zz, ap); c.save(); c.globalAlpha = fa;
+      c.translate(m(W / 2 - te * U * .06, px + (699 + 385.5) * q), m(YC + dy, py + (402 + 272.5) * q)); c.rotate(te * -.05 * (1 - ap)); fyllo(-w * zf / 2, -h * zf / 2, zf, w, h, e(x.k, 40), e(x.y, 219.8), 'P');
       const pn = N === 'pinakas' ? R(nu, .12, .62) : t >= 12 ? 1 : 0; if (pn > 0) { const zt = zf * w / 1189 * (orth > .5 ? 1.35 : 1), l = (1 - pn); pinakasS(-w * zf / 2 + 45 * zf * w / 1189 + l * U * .3, -h * zf / 2 + 35 * zf * w / 1189 + l * HS * .62, zt * (1 + l * .25), Math.min(pn * 5, 1) * (1 - cl(ap * 3))); }
       ['PDF', 'DXF', 'DWG'].forEach((q, i) => simata(q, w * zf / 2 - 24 - (2 - i) * 60, -h * zf / 2 + 4, i ? '#1565C0' : '#C8590F', R(t, 12.36 + i * .09, 12.5 + i * .09) * (1 - R(t, 12.95, 13.1)), 15)); c.restore();
     }
+    if (N === 'proelegxos') proelegxos();
     /* από το φύλλο του στιγμιοτύπου στο σχέδιο που πιάνεται */
     const sv = R(t, 14.25, 14.32);
     if (dk > 0 && sv < 1) {
-      const s1 = 1024 * q / 420 / 40, x1 = px + 686 * q + (215 - (L0 + L1) / 80) * 1024 * q / 420, y1 = py + 293 * q + 219.8 * 1024 * q / 420, b = SXB, s2 = Math.min(b.w / 10600, b.h / 8900), x2 = b.x + b.w / 2 - 4800 * s2, y2 = b.y + b.h / 2 + 3050 * s2;
+      const s1 = 771 * q / 420 / 40, x1 = px + 699 * q + (215 - (L0 + L1) / 80) * 771 * q / 420, y1 = py + 402 * q + 219.8 * 771 * q / 420, b = SXB, s2 = Math.min(b.w / 10600, b.h / 8900), x2 = b.x + b.w / 2 - 4800 * s2, y2 = b.y + b.h / 2 + 3050 * s2;
       const ss = s1 * Math.pow(s2 / s1, dk), u = (ss - s1) / (s2 - s1 || 1); c.save(); c.globalAlpha = Math.min(dk * 3, 1) * (1 - sv); plagia(lr(x1, x2, u), lr(y1, y2, u), ss, -30, INK, INK, .85); c.restore();
     }
   }
